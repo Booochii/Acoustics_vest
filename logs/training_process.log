@@ -1,0 +1,339 @@
+2026-04-22 13:14:51 | ============== Volumetric Acoustic Mapping Initialization ==============
+2026-04-22 13:14:51 | [*] 当前使用训练设备: cpu
+2026-04-22 13:14:51 | [*] 正在解析数据集与数据加载器...
+2026-04-22 13:14:51 | [*] 数据量分布: 训练集=102 | 验证集=13 | 测试集=13
+2026-04-22 13:14:51 | [*] 训练集物理包裹边界：X(-6.00, 10.00) Y(-2.00, 0.00) Z(8.00, 10.00)
+2026-04-22 13:14:51 | [*] 正在初始化带有 Spatial Soft-Argmax 体素反演解码器的心肺级深层神经网络...
+2026-04-22 13:14:53 | ============== 开始闭环训练 ==============
+2026-04-22 13:14:53 | Epoch [001/300] | Train Loss: 17.4801, Train Err: 7.1664 cm | Val Loss: 18.4048, Val Err: 7.3690 cm
+2026-04-22 13:14:53 |   --> [最优权重归档] 验证集误差突破新低: 7.3690 cm
+2026-04-22 13:14:54 | Epoch [002/300] | Train Loss: 17.1445, Train Err: 7.0970 cm | Val Loss: 18.3828, Val Err: 7.3646 cm
+2026-04-22 13:14:54 |   --> [最优权重归档] 验证集误差突破新低: 7.3646 cm
+2026-04-22 13:14:54 | Epoch [003/300] | Train Loss: 16.4835, Train Err: 6.9485 cm | Val Loss: 18.3268, Val Err: 7.3532 cm
+2026-04-22 13:14:54 |   --> [最优权重归档] 验证集误差突破新低: 7.3532 cm
+2026-04-22 13:14:54 | Epoch [004/300] | Train Loss: 15.0833, Train Err: 6.5807 cm | Val Loss: 18.1628, Val Err: 7.3198 cm
+2026-04-22 13:14:54 |   --> [最优权重归档] 验证集误差突破新低: 7.3198 cm
+2026-04-22 13:14:55 | Epoch [005/300] | Train Loss: 12.1218, Train Err: 5.7288 cm | Val Loss: 17.8487, Val Err: 7.2554 cm
+2026-04-22 13:14:55 |   --> [最优权重归档] 验证集误差突破新低: 7.2554 cm
+2026-04-22 13:14:55 | Epoch [006/300] | Train Loss: 8.0052, Train Err: 4.3888 cm | Val Loss: 17.4392, Val Err: 7.1712 cm
+2026-04-22 13:14:55 |   --> [最优权重归档] 验证集误差突破新低: 7.1712 cm
+2026-04-22 13:14:55 | Epoch [007/300] | Train Loss: 4.5682, Train Err: 3.1539 cm | Val Loss: 16.9658, Val Err: 7.0718 cm
+2026-04-22 13:14:55 |   --> [最优权重归档] 验证集误差突破新低: 7.0718 cm
+2026-04-22 13:14:56 | Epoch [008/300] | Train Loss: 2.5865, Train Err: 2.4579 cm | Val Loss: 16.3913, Val Err: 6.9492 cm
+2026-04-22 13:14:56 |   --> [最优权重归档] 验证集误差突破新低: 6.9492 cm
+2026-04-22 13:14:56 | Epoch [009/300] | Train Loss: 1.6596, Train Err: 2.0945 cm | Val Loss: 15.7166, Val Err: 6.8032 cm
+2026-04-22 13:14:56 |   --> [最优权重归档] 验证集误差突破新低: 6.8032 cm
+2026-04-22 13:14:57 | Epoch [010/300] | Train Loss: 1.2909, Train Err: 1.8881 cm | Val Loss: 15.2282, Val Err: 6.6947 cm
+2026-04-22 13:14:57 |   --> [最优权重归档] 验证集误差突破新低: 6.6947 cm
+2026-04-22 13:14:57 | Epoch [011/300] | Train Loss: 1.4423, Train Err: 1.9508 cm | Val Loss: 13.5213, Val Err: 6.2899 cm
+2026-04-22 13:14:57 |   --> [最优权重归档] 验证集误差突破新低: 6.2899 cm
+2026-04-22 13:14:57 | Epoch [012/300] | Train Loss: 1.2815, Train Err: 1.8975 cm | Val Loss: 11.5911, Val Err: 5.7862 cm
+2026-04-22 13:14:57 |   --> [最优权重归档] 验证集误差突破新低: 5.7862 cm
+2026-04-22 13:14:58 | Epoch [013/300] | Train Loss: 1.1924, Train Err: 1.8438 cm | Val Loss: 9.1828, Val Err: 5.0706 cm
+2026-04-22 13:14:58 |   --> [最优权重归档] 验证集误差突破新低: 5.0706 cm
+2026-04-22 13:14:58 | Epoch [014/300] | Train Loss: 1.1170, Train Err: 1.7923 cm | Val Loss: 7.2452, Val Err: 4.3116 cm
+2026-04-22 13:14:58 |   --> [最优权重归档] 验证集误差突破新低: 4.3116 cm
+2026-04-22 13:14:58 | Epoch [015/300] | Train Loss: 1.1910, Train Err: 1.8377 cm | Val Loss: 5.7569, Val Err: 3.7854 cm
+2026-04-22 13:14:58 |   --> [最优权重归档] 验证集误差突破新低: 3.7854 cm
+2026-04-22 13:14:59 | Epoch [016/300] | Train Loss: 1.1036, Train Err: 1.7851 cm | Val Loss: 4.2651, Val Err: 3.2839 cm
+2026-04-22 13:14:59 |   --> [最优权重归档] 验证集误差突破新低: 3.2839 cm
+2026-04-22 13:14:59 | Epoch [017/300] | Train Loss: 1.1553, Train Err: 1.8220 cm | Val Loss: 3.5732, Val Err: 3.0112 cm
+2026-04-22 13:14:59 |   --> [最优权重归档] 验证集误差突破新低: 3.0112 cm
+2026-04-22 13:14:59 | Epoch [018/300] | Train Loss: 1.0800, Train Err: 1.7740 cm | Val Loss: 3.2247, Val Err: 2.8633 cm
+2026-04-22 13:14:59 |   --> [最优权重归档] 验证集误差突破新低: 2.8633 cm
+2026-04-22 13:15:00 | Epoch [019/300] | Train Loss: 1.1404, Train Err: 1.8113 cm | Val Loss: 2.4565, Val Err: 2.5266 cm
+2026-04-22 13:15:00 |   --> [最优权重归档] 验证集误差突破新低: 2.5266 cm
+2026-04-22 13:15:00 | Epoch [020/300] | Train Loss: 1.0901, Train Err: 1.7845 cm | Val Loss: 1.5391, Val Err: 2.0409 cm
+2026-04-22 13:15:00 |   --> [最优权重归档] 验证集误差突破新低: 2.0409 cm
+2026-04-22 13:15:01 | Epoch [021/300] | Train Loss: 1.0848, Train Err: 1.7761 cm | Val Loss: 1.3264, Val Err: 1.9109 cm
+2026-04-22 13:15:01 |   --> [最优权重归档] 验证集误差突破新低: 1.9109 cm
+2026-04-22 13:15:01 | Epoch [022/300] | Train Loss: 1.0699, Train Err: 1.7667 cm | Val Loss: 1.3535, Val Err: 1.9371 cm
+2026-04-22 13:15:01 | Epoch [023/300] | Train Loss: 1.0583, Train Err: 1.7611 cm | Val Loss: 1.2491, Val Err: 1.8874 cm
+2026-04-22 13:15:01 |   --> [最优权重归档] 验证集误差突破新低: 1.8874 cm
+2026-04-22 13:15:02 | Epoch [024/300] | Train Loss: 1.0589, Train Err: 1.7616 cm | Val Loss: 1.1064, Val Err: 1.8031 cm
+2026-04-22 13:15:02 |   --> [最优权重归档] 验证集误差突破新低: 1.8031 cm
+2026-04-22 13:15:02 | Epoch [025/300] | Train Loss: 1.0561, Train Err: 1.7616 cm | Val Loss: 1.0640, Val Err: 1.7727 cm
+2026-04-22 13:15:02 |   --> [最优权重归档] 验证集误差突破新低: 1.7727 cm
+2026-04-22 13:15:02 | Epoch [026/300] | Train Loss: 1.0511, Train Err: 1.7581 cm | Val Loss: 1.0521, Val Err: 1.7579 cm
+2026-04-22 13:15:02 |   --> [最优权重归档] 验证集误差突破新低: 1.7579 cm
+2026-04-22 13:15:03 | Epoch [027/300] | Train Loss: 1.0324, Train Err: 1.7426 cm | Val Loss: 1.0526, Val Err: 1.7495 cm
+2026-04-22 13:15:03 |   --> [最优权重归档] 验证集误差突破新低: 1.7495 cm
+2026-04-22 13:15:03 | Epoch [028/300] | Train Loss: 1.0687, Train Err: 1.7650 cm | Val Loss: 1.0393, Val Err: 1.7472 cm
+2026-04-22 13:15:03 |   --> [最优权重归档] 验证集误差突破新低: 1.7472 cm
+2026-04-22 13:15:03 | Epoch [029/300] | Train Loss: 1.0169, Train Err: 1.7319 cm | Val Loss: 1.0716, Val Err: 1.7767 cm
+2026-04-22 13:15:04 | Epoch [030/300] | Train Loss: 1.0691, Train Err: 1.7713 cm | Val Loss: 1.0772, Val Err: 1.7828 cm
+2026-04-22 13:15:04 | Epoch [031/300] | Train Loss: 1.0448, Train Err: 1.7525 cm | Val Loss: 1.0686, Val Err: 1.7774 cm
+2026-04-22 13:15:05 | Epoch [032/300] | Train Loss: 1.0515, Train Err: 1.7556 cm | Val Loss: 1.0427, Val Err: 1.7505 cm
+2026-04-22 13:15:05 | Epoch [033/300] | Train Loss: 1.0205, Train Err: 1.7344 cm | Val Loss: 1.0572, Val Err: 1.7495 cm
+2026-04-22 13:15:05 | Epoch [034/300] | Train Loss: 1.0173, Train Err: 1.7292 cm | Val Loss: 1.0653, Val Err: 1.7584 cm
+2026-04-22 13:15:06 | Epoch [035/300] | Train Loss: 1.0223, Train Err: 1.7363 cm | Val Loss: 1.0569, Val Err: 1.7607 cm
+2026-04-22 13:15:06 | Epoch [036/300] | Train Loss: 1.0162, Train Err: 1.7302 cm | Val Loss: 1.0454, Val Err: 1.7521 cm
+2026-04-22 13:15:06 | Epoch [037/300] | Train Loss: 1.0139, Train Err: 1.7287 cm | Val Loss: 1.0506, Val Err: 1.7537 cm
+2026-04-22 13:15:07 | Epoch [038/300] | Train Loss: 1.0043, Train Err: 1.7209 cm | Val Loss: 1.0553, Val Err: 1.7582 cm
+2026-04-22 13:15:07 | Epoch [039/300] | Train Loss: 0.9964, Train Err: 1.7137 cm | Val Loss: 1.0525, Val Err: 1.7563 cm
+2026-04-22 13:15:07 | Epoch [040/300] | Train Loss: 0.9990, Train Err: 1.7153 cm | Val Loss: 1.0482, Val Err: 1.7531 cm
+2026-04-22 13:15:08 | Epoch [041/300] | Train Loss: 0.9912, Train Err: 1.7075 cm | Val Loss: 1.0506, Val Err: 1.7550 cm
+2026-04-22 13:15:08 | Epoch [042/300] | Train Loss: 0.9855, Train Err: 1.7024 cm | Val Loss: 1.0504, Val Err: 1.7542 cm
+2026-04-22 13:15:09 | Epoch [043/300] | Train Loss: 0.9852, Train Err: 1.7010 cm | Val Loss: 1.0593, Val Err: 1.7631 cm
+2026-04-22 13:15:09 | Epoch [044/300] | Train Loss: 0.9807, Train Err: 1.6970 cm | Val Loss: 1.0602, Val Err: 1.7640 cm
+2026-04-22 13:15:09 | Epoch [045/300] | Train Loss: 0.9654, Train Err: 1.6841 cm | Val Loss: 1.0533, Val Err: 1.7561 cm
+2026-04-22 13:15:10 | Epoch [046/300] | Train Loss: 0.9852, Train Err: 1.6974 cm | Val Loss: 1.0480, Val Err: 1.7497 cm
+2026-04-22 13:15:10 | Epoch [047/300] | Train Loss: 0.9750, Train Err: 1.6897 cm | Val Loss: 1.0507, Val Err: 1.7540 cm
+2026-04-22 13:15:10 | Epoch [048/300] | Train Loss: 0.9576, Train Err: 1.6759 cm | Val Loss: 1.0699, Val Err: 1.7696 cm
+2026-04-22 13:15:11 | Epoch [049/300] | Train Loss: 0.9521, Train Err: 1.6711 cm | Val Loss: 1.0905, Val Err: 1.7845 cm
+2026-04-22 13:15:11 | Epoch [050/300] | Train Loss: 0.9779, Train Err: 1.6920 cm | Val Loss: 1.0753, Val Err: 1.7710 cm
+2026-04-22 13:15:12 | Epoch [051/300] | Train Loss: 0.9695, Train Err: 1.6842 cm | Val Loss: 1.0647, Val Err: 1.7606 cm
+2026-04-22 13:15:12 | Epoch [052/300] | Train Loss: 0.9761, Train Err: 1.6890 cm | Val Loss: 1.0676, Val Err: 1.7633 cm
+2026-04-22 13:15:12 | Epoch [053/300] | Train Loss: 0.9586, Train Err: 1.6735 cm | Val Loss: 1.0958, Val Err: 1.7829 cm
+2026-04-22 13:15:13 | Epoch [054/300] | Train Loss: 0.9571, Train Err: 1.6705 cm | Val Loss: 1.0713, Val Err: 1.7646 cm
+2026-04-22 13:15:13 | Epoch [055/300] | Train Loss: 0.9482, Train Err: 1.6634 cm | Val Loss: 1.0634, Val Err: 1.7597 cm
+2026-04-22 13:15:14 | Epoch [056/300] | Train Loss: 0.9586, Train Err: 1.6754 cm | Val Loss: 1.0693, Val Err: 1.7650 cm
+2026-04-22 13:15:14 | Epoch [057/300] | Train Loss: 0.9496, Train Err: 1.6670 cm | Val Loss: 1.0863, Val Err: 1.7769 cm
+2026-04-22 13:15:14 | Epoch [058/300] | Train Loss: 0.9371, Train Err: 1.6541 cm | Val Loss: 1.0724, Val Err: 1.7669 cm
+2026-04-22 13:15:15 | Epoch [059/300] | Train Loss: 0.9311, Train Err: 1.6502 cm | Val Loss: 1.0612, Val Err: 1.7571 cm
+2026-04-22 13:15:15 | Epoch [060/300] | Train Loss: 0.9287, Train Err: 1.6468 cm | Val Loss: 1.0654, Val Err: 1.7590 cm
+2026-04-22 13:15:15 | Epoch [061/300] | Train Loss: 0.9283, Train Err: 1.6427 cm | Val Loss: 1.0679, Val Err: 1.7608 cm
+2026-04-22 13:15:16 | Epoch [062/300] | Train Loss: 0.9461, Train Err: 1.6589 cm | Val Loss: 1.0707, Val Err: 1.7639 cm
+2026-04-22 13:15:16 | Epoch [063/300] | Train Loss: 0.9184, Train Err: 1.6377 cm | Val Loss: 1.0677, Val Err: 1.7624 cm
+2026-04-22 13:15:16 | Epoch [064/300] | Train Loss: 0.9201, Train Err: 1.6398 cm | Val Loss: 1.0664, Val Err: 1.7603 cm
+2026-04-22 13:15:17 | Epoch [065/300] | Train Loss: 0.9180, Train Err: 1.6360 cm | Val Loss: 1.0623, Val Err: 1.7561 cm
+2026-04-22 13:15:17 | Epoch [066/300] | Train Loss: 0.9160, Train Err: 1.6316 cm | Val Loss: 1.0683, Val Err: 1.7607 cm
+2026-04-22 13:15:17 | Epoch [067/300] | Train Loss: 0.9119, Train Err: 1.6268 cm | Val Loss: 1.0798, Val Err: 1.7693 cm
+2026-04-22 13:15:18 | Epoch [068/300] | Train Loss: 0.9079, Train Err: 1.6264 cm | Val Loss: 1.0788, Val Err: 1.7700 cm
+2026-04-22 13:15:18 | Epoch [069/300] | Train Loss: 0.9119, Train Err: 1.6300 cm | Val Loss: 1.0817, Val Err: 1.7732 cm
+2026-04-22 13:15:19 | Epoch [070/300] | Train Loss: 0.9114, Train Err: 1.6305 cm | Val Loss: 1.0782, Val Err: 1.7695 cm
+2026-04-22 13:15:19 | Epoch [071/300] | Train Loss: 0.9161, Train Err: 1.6336 cm | Val Loss: 1.0853, Val Err: 1.7733 cm
+2026-04-22 13:15:19 | Epoch [072/300] | Train Loss: 0.9118, Train Err: 1.6290 cm | Val Loss: 1.0722, Val Err: 1.7641 cm
+2026-04-22 13:15:20 | Epoch [073/300] | Train Loss: 0.8885, Train Err: 1.6067 cm | Val Loss: 1.0698, Val Err: 1.7626 cm
+2026-04-22 13:15:20 | Epoch [074/300] | Train Loss: 0.8929, Train Err: 1.6109 cm | Val Loss: 1.0703, Val Err: 1.7628 cm
+2026-04-22 13:15:20 | Epoch [075/300] | Train Loss: 0.9147, Train Err: 1.6304 cm | Val Loss: 1.0676, Val Err: 1.7612 cm
+2026-04-22 13:15:21 | Epoch [076/300] | Train Loss: 0.9106, Train Err: 1.6271 cm | Val Loss: 1.0723, Val Err: 1.7656 cm
+2026-04-22 13:15:21 | Epoch [077/300] | Train Loss: 0.9187, Train Err: 1.6320 cm | Val Loss: 1.0688, Val Err: 1.7626 cm
+2026-04-22 13:15:21 | Epoch [078/300] | Train Loss: 0.8964, Train Err: 1.6144 cm | Val Loss: 1.0758, Val Err: 1.7670 cm
+2026-04-22 13:15:22 | Epoch [079/300] | Train Loss: 0.9080, Train Err: 1.6235 cm | Val Loss: 1.0787, Val Err: 1.7692 cm
+2026-04-22 13:15:22 | Epoch [080/300] | Train Loss: 0.8994, Train Err: 1.6171 cm | Val Loss: 1.0784, Val Err: 1.7692 cm
+2026-04-22 13:15:23 | Epoch [081/300] | Train Loss: 0.8854, Train Err: 1.6015 cm | Val Loss: 1.0682, Val Err: 1.7616 cm
+2026-04-22 13:15:23 | Epoch [082/300] | Train Loss: 0.8861, Train Err: 1.6038 cm | Val Loss: 1.0656, Val Err: 1.7600 cm
+2026-04-22 13:15:23 | Epoch [083/300] | Train Loss: 0.8924, Train Err: 1.6114 cm | Val Loss: 1.0705, Val Err: 1.7638 cm
+2026-04-22 13:15:24 | Epoch [084/300] | Train Loss: 0.8724, Train Err: 1.5925 cm | Val Loss: 1.0843, Val Err: 1.7740 cm
+2026-04-22 13:15:24 | Epoch [085/300] | Train Loss: 0.8951, Train Err: 1.6131 cm | Val Loss: 1.0900, Val Err: 1.7784 cm
+2026-04-22 13:15:24 | Epoch [086/300] | Train Loss: 0.8936, Train Err: 1.6097 cm | Val Loss: 1.0742, Val Err: 1.7671 cm
+2026-04-22 13:15:25 | Epoch [087/300] | Train Loss: 0.8871, Train Err: 1.6057 cm | Val Loss: 1.0640, Val Err: 1.7585 cm
+2026-04-22 13:15:25 | Epoch [088/300] | Train Loss: 0.8930, Train Err: 1.6099 cm | Val Loss: 1.0630, Val Err: 1.7573 cm
+2026-04-22 13:15:25 | Epoch [089/300] | Train Loss: 0.8862, Train Err: 1.6052 cm | Val Loss: 1.0650, Val Err: 1.7591 cm
+2026-04-22 13:15:26 | Epoch [090/300] | Train Loss: 0.8888, Train Err: 1.6046 cm | Val Loss: 1.0736, Val Err: 1.7655 cm
+2026-04-22 13:15:26 | Epoch [091/300] | Train Loss: 0.9089, Train Err: 1.6232 cm | Val Loss: 1.0725, Val Err: 1.7646 cm
+2026-04-22 13:15:26 | Epoch [092/300] | Train Loss: 0.8838, Train Err: 1.6022 cm | Val Loss: 1.0683, Val Err: 1.7615 cm
+2026-04-22 13:15:27 | Epoch [093/300] | Train Loss: 0.8765, Train Err: 1.5970 cm | Val Loss: 1.0668, Val Err: 1.7602 cm
+2026-04-22 13:15:27 | Epoch [094/300] | Train Loss: 0.8830, Train Err: 1.6012 cm | Val Loss: 1.0673, Val Err: 1.7606 cm
+2026-04-22 13:15:28 | Epoch [095/300] | Train Loss: 0.8858, Train Err: 1.6025 cm | Val Loss: 1.0648, Val Err: 1.7584 cm
+2026-04-22 13:15:28 | Epoch [096/300] | Train Loss: 0.8869, Train Err: 1.6058 cm | Val Loss: 1.0624, Val Err: 1.7563 cm
+2026-04-22 13:15:28 | Epoch [097/300] | Train Loss: 0.8947, Train Err: 1.6123 cm | Val Loss: 1.0633, Val Err: 1.7570 cm
+2026-04-22 13:15:29 | Epoch [098/300] | Train Loss: 0.8844, Train Err: 1.6023 cm | Val Loss: 1.0647, Val Err: 1.7582 cm
+2026-04-22 13:15:29 | Epoch [099/300] | Train Loss: 0.8754, Train Err: 1.5951 cm | Val Loss: 1.0698, Val Err: 1.7624 cm
+2026-04-22 13:15:29 | Epoch [100/300] | Train Loss: 0.8786, Train Err: 1.5977 cm | Val Loss: 1.0742, Val Err: 1.7658 cm
+2026-04-22 13:15:30 | Epoch [101/300] | Train Loss: 0.8860, Train Err: 1.6034 cm | Val Loss: 1.0778, Val Err: 1.7686 cm
+2026-04-22 13:15:30 | Epoch [102/300] | Train Loss: 0.8868, Train Err: 1.6040 cm | Val Loss: 1.0759, Val Err: 1.7671 cm
+2026-04-22 13:15:30 | Epoch [103/300] | Train Loss: 0.8842, Train Err: 1.6015 cm | Val Loss: 1.0723, Val Err: 1.7643 cm
+2026-04-22 13:15:31 | Epoch [104/300] | Train Loss: 0.8863, Train Err: 1.6026 cm | Val Loss: 1.0700, Val Err: 1.7625 cm
+2026-04-22 13:15:31 | Epoch [105/300] | Train Loss: 0.8711, Train Err: 1.5913 cm | Val Loss: 1.0688, Val Err: 1.7616 cm
+2026-04-22 13:15:32 | Epoch [106/300] | Train Loss: 0.8884, Train Err: 1.6047 cm | Val Loss: 1.0689, Val Err: 1.7617 cm
+2026-04-22 13:15:32 | Epoch [107/300] | Train Loss: 0.8770, Train Err: 1.5955 cm | Val Loss: 1.0684, Val Err: 1.7614 cm
+2026-04-22 13:15:32 | Epoch [108/300] | Train Loss: 0.8765, Train Err: 1.5951 cm | Val Loss: 1.0683, Val Err: 1.7615 cm
+2026-04-22 13:15:33 | Epoch [109/300] | Train Loss: 0.8868, Train Err: 1.6051 cm | Val Loss: 1.0687, Val Err: 1.7618 cm
+2026-04-22 13:15:33 | Epoch [110/300] | Train Loss: 0.8739, Train Err: 1.5925 cm | Val Loss: 1.0708, Val Err: 1.7635 cm
+2026-04-22 13:15:33 | Epoch [111/300] | Train Loss: 0.8877, Train Err: 1.6060 cm | Val Loss: 1.0726, Val Err: 1.7650 cm
+2026-04-22 13:15:34 | Epoch [112/300] | Train Loss: 0.8761, Train Err: 1.5960 cm | Val Loss: 1.0741, Val Err: 1.7663 cm
+2026-04-22 13:15:34 | Epoch [113/300] | Train Loss: 0.8640, Train Err: 1.5843 cm | Val Loss: 1.0755, Val Err: 1.7674 cm
+2026-04-22 13:15:35 | Epoch [114/300] | Train Loss: 0.8873, Train Err: 1.6064 cm | Val Loss: 1.0766, Val Err: 1.7682 cm
+2026-04-22 13:15:35 | Epoch [115/300] | Train Loss: 0.8867, Train Err: 1.6040 cm | Val Loss: 1.0771, Val Err: 1.7686 cm
+2026-04-22 13:15:35 | Epoch [116/300] | Train Loss: 0.8804, Train Err: 1.5986 cm | Val Loss: 1.0764, Val Err: 1.7680 cm
+2026-04-22 13:15:36 | Epoch [117/300] | Train Loss: 0.8823, Train Err: 1.6011 cm | Val Loss: 1.0764, Val Err: 1.7680 cm
+2026-04-22 13:15:36 | Epoch [118/300] | Train Loss: 0.8774, Train Err: 1.5961 cm | Val Loss: 1.0749, Val Err: 1.7667 cm
+2026-04-22 13:15:36 | Epoch [119/300] | Train Loss: 0.8755, Train Err: 1.5932 cm | Val Loss: 1.0723, Val Err: 1.7647 cm
+2026-04-22 13:15:37 | Epoch [120/300] | Train Loss: 0.8876, Train Err: 1.6053 cm | Val Loss: 1.0707, Val Err: 1.7635 cm
+2026-04-22 13:15:37 | Epoch [121/300] | Train Loss: 0.8779, Train Err: 1.5978 cm | Val Loss: 1.0697, Val Err: 1.7628 cm
+2026-04-22 13:15:37 | Epoch [122/300] | Train Loss: 0.8770, Train Err: 1.5958 cm | Val Loss: 1.0696, Val Err: 1.7627 cm
+2026-04-22 13:15:38 | Epoch [123/300] | Train Loss: 0.8702, Train Err: 1.5893 cm | Val Loss: 1.0693, Val Err: 1.7626 cm
+2026-04-22 13:15:38 | Epoch [124/300] | Train Loss: 0.8771, Train Err: 1.5972 cm | Val Loss: 1.0702, Val Err: 1.7633 cm
+2026-04-22 13:15:38 | Epoch [125/300] | Train Loss: 0.8690, Train Err: 1.5897 cm | Val Loss: 1.0714, Val Err: 1.7643 cm
+2026-04-22 13:15:39 | Epoch [126/300] | Train Loss: 0.8868, Train Err: 1.6050 cm | Val Loss: 1.0725, Val Err: 1.7652 cm
+2026-04-22 13:15:39 | Epoch [127/300] | Train Loss: 0.8699, Train Err: 1.5897 cm | Val Loss: 1.0731, Val Err: 1.7657 cm
+2026-04-22 13:15:40 | Epoch [128/300] | Train Loss: 0.8823, Train Err: 1.5978 cm | Val Loss: 1.0724, Val Err: 1.7652 cm
+2026-04-22 13:15:40 | Epoch [129/300] | Train Loss: 0.8916, Train Err: 1.6092 cm | Val Loss: 1.0701, Val Err: 1.7633 cm
+2026-04-22 13:15:40 | Epoch [130/300] | Train Loss: 0.8711, Train Err: 1.5911 cm | Val Loss: 1.0683, Val Err: 1.7617 cm
+2026-04-22 13:15:41 | Epoch [131/300] | Train Loss: 0.8770, Train Err: 1.5966 cm | Val Loss: 1.0677, Val Err: 1.7613 cm
+2026-04-22 13:15:41 | Epoch [132/300] | Train Loss: 0.8826, Train Err: 1.6006 cm | Val Loss: 1.0671, Val Err: 1.7608 cm
+2026-04-22 13:15:41 | Epoch [133/300] | Train Loss: 0.8866, Train Err: 1.6055 cm | Val Loss: 1.0678, Val Err: 1.7614 cm
+2026-04-22 13:15:42 | Epoch [134/300] | Train Loss: 0.8611, Train Err: 1.5818 cm | Val Loss: 1.0686, Val Err: 1.7621 cm
+2026-04-22 13:15:42 | Epoch [135/300] | Train Loss: 0.8742, Train Err: 1.5928 cm | Val Loss: 1.0685, Val Err: 1.7620 cm
+2026-04-22 13:15:43 | Epoch [136/300] | Train Loss: 0.8818, Train Err: 1.6013 cm | Val Loss: 1.0686, Val Err: 1.7620 cm
+2026-04-22 13:15:43 | Epoch [137/300] | Train Loss: 0.8727, Train Err: 1.5930 cm | Val Loss: 1.0685, Val Err: 1.7620 cm
+2026-04-22 13:15:43 | Epoch [138/300] | Train Loss: 0.8766, Train Err: 1.5956 cm | Val Loss: 1.0683, Val Err: 1.7618 cm
+2026-04-22 13:15:44 | Epoch [139/300] | Train Loss: 0.8687, Train Err: 1.5894 cm | Val Loss: 1.0681, Val Err: 1.7616 cm
+2026-04-22 13:15:44 | Epoch [140/300] | Train Loss: 0.8655, Train Err: 1.5856 cm | Val Loss: 1.0682, Val Err: 1.7617 cm
+2026-04-22 13:15:44 | Epoch [141/300] | Train Loss: 0.8641, Train Err: 1.5837 cm | Val Loss: 1.0685, Val Err: 1.7619 cm
+2026-04-22 13:15:45 | Epoch [142/300] | Train Loss: 0.8666, Train Err: 1.5860 cm | Val Loss: 1.0683, Val Err: 1.7617 cm
+2026-04-22 13:15:45 | Epoch [143/300] | Train Loss: 0.8679, Train Err: 1.5877 cm | Val Loss: 1.0685, Val Err: 1.7618 cm
+2026-04-22 13:15:45 | Epoch [144/300] | Train Loss: 0.8739, Train Err: 1.5931 cm | Val Loss: 1.0686, Val Err: 1.7619 cm
+2026-04-22 13:15:46 | Epoch [145/300] | Train Loss: 0.8649, Train Err: 1.5850 cm | Val Loss: 1.0689, Val Err: 1.7621 cm
+2026-04-22 13:15:46 | Epoch [146/300] | Train Loss: 0.8732, Train Err: 1.5923 cm | Val Loss: 1.0691, Val Err: 1.7622 cm
+2026-04-22 13:15:47 | Epoch [147/300] | Train Loss: 0.8747, Train Err: 1.5938 cm | Val Loss: 1.0693, Val Err: 1.7623 cm
+2026-04-22 13:15:47 | Epoch [148/300] | Train Loss: 0.8680, Train Err: 1.5886 cm | Val Loss: 1.0701, Val Err: 1.7630 cm
+2026-04-22 13:15:47 | Epoch [149/300] | Train Loss: 0.8743, Train Err: 1.5929 cm | Val Loss: 1.0706, Val Err: 1.7634 cm
+2026-04-22 13:15:48 | Epoch [150/300] | Train Loss: 0.8855, Train Err: 1.6038 cm | Val Loss: 1.0716, Val Err: 1.7642 cm
+2026-04-22 13:15:48 | Epoch [151/300] | Train Loss: 0.8724, Train Err: 1.5913 cm | Val Loss: 1.0721, Val Err: 1.7646 cm
+2026-04-22 13:15:48 | Epoch [152/300] | Train Loss: 0.8885, Train Err: 1.6059 cm | Val Loss: 1.0721, Val Err: 1.7646 cm
+2026-04-22 13:15:49 | Epoch [153/300] | Train Loss: 0.8752, Train Err: 1.5938 cm | Val Loss: 1.0717, Val Err: 1.7643 cm
+2026-04-22 13:15:49 | Epoch [154/300] | Train Loss: 0.8941, Train Err: 1.6109 cm | Val Loss: 1.0720, Val Err: 1.7645 cm
+2026-04-22 13:15:50 | Epoch [155/300] | Train Loss: 0.8869, Train Err: 1.6040 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:15:50 | Epoch [156/300] | Train Loss: 0.8699, Train Err: 1.5890 cm | Val Loss: 1.0729, Val Err: 1.7651 cm
+2026-04-22 13:15:50 | Epoch [157/300] | Train Loss: 0.8723, Train Err: 1.5916 cm | Val Loss: 1.0730, Val Err: 1.7652 cm
+2026-04-22 13:15:51 | Epoch [158/300] | Train Loss: 0.8818, Train Err: 1.5990 cm | Val Loss: 1.0731, Val Err: 1.7653 cm
+2026-04-22 13:15:51 | Epoch [159/300] | Train Loss: 0.8661, Train Err: 1.5849 cm | Val Loss: 1.0732, Val Err: 1.7654 cm
+2026-04-22 13:15:51 | Epoch [160/300] | Train Loss: 0.8727, Train Err: 1.5925 cm | Val Loss: 1.0730, Val Err: 1.7652 cm
+2026-04-22 13:15:52 | Epoch [161/300] | Train Loss: 0.8619, Train Err: 1.5828 cm | Val Loss: 1.0730, Val Err: 1.7652 cm
+2026-04-22 13:15:52 | Epoch [162/300] | Train Loss: 0.8745, Train Err: 1.5940 cm | Val Loss: 1.0732, Val Err: 1.7654 cm
+2026-04-22 13:15:52 | Epoch [163/300] | Train Loss: 0.8727, Train Err: 1.5924 cm | Val Loss: 1.0731, Val Err: 1.7653 cm
+2026-04-22 13:15:53 | Epoch [164/300] | Train Loss: 0.8701, Train Err: 1.5880 cm | Val Loss: 1.0730, Val Err: 1.7653 cm
+2026-04-22 13:15:53 | Epoch [165/300] | Train Loss: 0.8621, Train Err: 1.5827 cm | Val Loss: 1.0722, Val Err: 1.7646 cm
+2026-04-22 13:15:54 | Epoch [166/300] | Train Loss: 0.8621, Train Err: 1.5826 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:15:54 | Epoch [167/300] | Train Loss: 0.8863, Train Err: 1.6039 cm | Val Loss: 1.0709, Val Err: 1.7636 cm
+2026-04-22 13:15:54 | Epoch [168/300] | Train Loss: 0.8647, Train Err: 1.5848 cm | Val Loss: 1.0702, Val Err: 1.7629 cm
+2026-04-22 13:15:55 | Epoch [169/300] | Train Loss: 0.8795, Train Err: 1.5962 cm | Val Loss: 1.0696, Val Err: 1.7624 cm
+2026-04-22 13:15:55 | Epoch [170/300] | Train Loss: 0.8823, Train Err: 1.5995 cm | Val Loss: 1.0694, Val Err: 1.7622 cm
+2026-04-22 13:15:55 | Epoch [171/300] | Train Loss: 0.8727, Train Err: 1.5919 cm | Val Loss: 1.0692, Val Err: 1.7621 cm
+2026-04-22 13:15:56 | Epoch [172/300] | Train Loss: 0.8733, Train Err: 1.5926 cm | Val Loss: 1.0692, Val Err: 1.7621 cm
+2026-04-22 13:15:56 | Epoch [173/300] | Train Loss: 0.8887, Train Err: 1.6079 cm | Val Loss: 1.0693, Val Err: 1.7622 cm
+2026-04-22 13:15:56 | Epoch [174/300] | Train Loss: 0.8783, Train Err: 1.5980 cm | Val Loss: 1.0692, Val Err: 1.7620 cm
+2026-04-22 13:15:57 | Epoch [175/300] | Train Loss: 0.8755, Train Err: 1.5947 cm | Val Loss: 1.0695, Val Err: 1.7623 cm
+2026-04-22 13:15:57 | Epoch [176/300] | Train Loss: 0.8724, Train Err: 1.5907 cm | Val Loss: 1.0695, Val Err: 1.7623 cm
+2026-04-22 13:15:58 | Epoch [177/300] | Train Loss: 0.8653, Train Err: 1.5858 cm | Val Loss: 1.0699, Val Err: 1.7627 cm
+2026-04-22 13:15:58 | Epoch [178/300] | Train Loss: 0.8641, Train Err: 1.5847 cm | Val Loss: 1.0701, Val Err: 1.7628 cm
+2026-04-22 13:15:58 | Epoch [179/300] | Train Loss: 0.8853, Train Err: 1.6035 cm | Val Loss: 1.0705, Val Err: 1.7632 cm
+2026-04-22 13:15:59 | Epoch [180/300] | Train Loss: 0.8685, Train Err: 1.5882 cm | Val Loss: 1.0707, Val Err: 1.7634 cm
+2026-04-22 13:15:59 | Epoch [181/300] | Train Loss: 0.8771, Train Err: 1.5953 cm | Val Loss: 1.0710, Val Err: 1.7636 cm
+2026-04-22 13:15:59 | Epoch [182/300] | Train Loss: 0.8778, Train Err: 1.5962 cm | Val Loss: 1.0711, Val Err: 1.7636 cm
+2026-04-22 13:16:00 | Epoch [183/300] | Train Loss: 0.8631, Train Err: 1.5828 cm | Val Loss: 1.0709, Val Err: 1.7635 cm
+2026-04-22 13:16:00 | Epoch [184/300] | Train Loss: 0.8717, Train Err: 1.5914 cm | Val Loss: 1.0709, Val Err: 1.7635 cm
+2026-04-22 13:16:01 | Epoch [185/300] | Train Loss: 0.8791, Train Err: 1.5969 cm | Val Loss: 1.0710, Val Err: 1.7636 cm
+2026-04-22 13:16:01 | Epoch [186/300] | Train Loss: 0.8699, Train Err: 1.5903 cm | Val Loss: 1.0711, Val Err: 1.7637 cm
+2026-04-22 13:16:02 | Epoch [187/300] | Train Loss: 0.8725, Train Err: 1.5922 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:02 | Epoch [188/300] | Train Loss: 0.8707, Train Err: 1.5889 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:02 | Epoch [189/300] | Train Loss: 0.8642, Train Err: 1.5844 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:03 | Epoch [190/300] | Train Loss: 0.8698, Train Err: 1.5880 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:03 | Epoch [191/300] | Train Loss: 0.8800, Train Err: 1.5988 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:03 | Epoch [192/300] | Train Loss: 0.8669, Train Err: 1.5867 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:04 | Epoch [193/300] | Train Loss: 0.8764, Train Err: 1.5940 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:04 | Epoch [194/300] | Train Loss: 0.8722, Train Err: 1.5928 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:16:05 | Epoch [195/300] | Train Loss: 0.8710, Train Err: 1.5906 cm | Val Loss: 1.0717, Val Err: 1.7641 cm
+2026-04-22 13:16:05 | Epoch [196/300] | Train Loss: 0.8800, Train Err: 1.5974 cm | Val Loss: 1.0718, Val Err: 1.7642 cm
+2026-04-22 13:16:05 | Epoch [197/300] | Train Loss: 0.8805, Train Err: 1.5982 cm | Val Loss: 1.0717, Val Err: 1.7642 cm
+2026-04-22 13:16:06 | Epoch [198/300] | Train Loss: 0.8738, Train Err: 1.5946 cm | Val Loss: 1.0718, Val Err: 1.7643 cm
+2026-04-22 13:16:06 | Epoch [199/300] | Train Loss: 0.8740, Train Err: 1.5922 cm | Val Loss: 1.0718, Val Err: 1.7643 cm
+2026-04-22 13:16:06 | Epoch [200/300] | Train Loss: 0.8661, Train Err: 1.5860 cm | Val Loss: 1.0719, Val Err: 1.7644 cm
+2026-04-22 13:16:07 | Epoch [201/300] | Train Loss: 0.8877, Train Err: 1.6029 cm | Val Loss: 1.0721, Val Err: 1.7645 cm
+2026-04-22 13:16:07 | Epoch [202/300] | Train Loss: 0.8667, Train Err: 1.5864 cm | Val Loss: 1.0720, Val Err: 1.7645 cm
+2026-04-22 13:16:08 | Epoch [203/300] | Train Loss: 0.8800, Train Err: 1.5977 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:08 | Epoch [204/300] | Train Loss: 0.8786, Train Err: 1.5975 cm | Val Loss: 1.0720, Val Err: 1.7644 cm
+2026-04-22 13:16:08 | Epoch [205/300] | Train Loss: 0.8956, Train Err: 1.6108 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:09 | Epoch [206/300] | Train Loss: 0.8906, Train Err: 1.6071 cm | Val Loss: 1.0720, Val Err: 1.7645 cm
+2026-04-22 13:16:09 | Epoch [207/300] | Train Loss: 0.8778, Train Err: 1.5965 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:16:10 | Epoch [208/300] | Train Loss: 0.8826, Train Err: 1.6008 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:10 | Epoch [209/300] | Train Loss: 0.8543, Train Err: 1.5747 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:16:10 | Epoch [210/300] | Train Loss: 0.8717, Train Err: 1.5899 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:16:11 | Epoch [211/300] | Train Loss: 0.8645, Train Err: 1.5840 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:11 | Epoch [212/300] | Train Loss: 0.8518, Train Err: 1.5726 cm | Val Loss: 1.0717, Val Err: 1.7642 cm
+2026-04-22 13:16:12 | Epoch [213/300] | Train Loss: 0.8635, Train Err: 1.5840 cm | Val Loss: 1.0718, Val Err: 1.7642 cm
+2026-04-22 13:16:12 | Epoch [214/300] | Train Loss: 0.8831, Train Err: 1.6007 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:12 | Epoch [215/300] | Train Loss: 0.8687, Train Err: 1.5875 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:13 | Epoch [216/300] | Train Loss: 0.8618, Train Err: 1.5832 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:13 | Epoch [217/300] | Train Loss: 0.8891, Train Err: 1.6053 cm | Val Loss: 1.0717, Val Err: 1.7641 cm
+2026-04-22 13:16:14 | Epoch [218/300] | Train Loss: 0.8679, Train Err: 1.5886 cm | Val Loss: 1.0717, Val Err: 1.7641 cm
+2026-04-22 13:16:14 | Epoch [219/300] | Train Loss: 0.8803, Train Err: 1.5994 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:14 | Epoch [220/300] | Train Loss: 0.8681, Train Err: 1.5876 cm | Val Loss: 1.0717, Val Err: 1.7641 cm
+2026-04-22 13:16:15 | Epoch [221/300] | Train Loss: 0.8861, Train Err: 1.6035 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:15 | Epoch [222/300] | Train Loss: 0.8780, Train Err: 1.5963 cm | Val Loss: 1.0720, Val Err: 1.7644 cm
+2026-04-22 13:16:16 | Epoch [223/300] | Train Loss: 0.8670, Train Err: 1.5877 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:16 | Epoch [224/300] | Train Loss: 0.8762, Train Err: 1.5956 cm | Val Loss: 1.0720, Val Err: 1.7644 cm
+2026-04-22 13:16:16 | Epoch [225/300] | Train Loss: 0.8815, Train Err: 1.5978 cm | Val Loss: 1.0718, Val Err: 1.7642 cm
+2026-04-22 13:16:17 | Epoch [226/300] | Train Loss: 0.8696, Train Err: 1.5892 cm | Val Loss: 1.0718, Val Err: 1.7642 cm
+2026-04-22 13:16:17 | Epoch [227/300] | Train Loss: 0.8758, Train Err: 1.5961 cm | Val Loss: 1.0720, Val Err: 1.7644 cm
+2026-04-22 13:16:18 | Epoch [228/300] | Train Loss: 0.8804, Train Err: 1.5999 cm | Val Loss: 1.0720, Val Err: 1.7644 cm
+2026-04-22 13:16:18 | Epoch [229/300] | Train Loss: 0.8727, Train Err: 1.5930 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:18 | Epoch [230/300] | Train Loss: 0.8679, Train Err: 1.5861 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:19 | Epoch [231/300] | Train Loss: 0.8783, Train Err: 1.5964 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:19 | Epoch [232/300] | Train Loss: 0.8717, Train Err: 1.5923 cm | Val Loss: 1.0719, Val Err: 1.7644 cm
+2026-04-22 13:16:20 | Epoch [233/300] | Train Loss: 0.8678, Train Err: 1.5880 cm | Val Loss: 1.0720, Val Err: 1.7644 cm
+2026-04-22 13:16:20 | Epoch [234/300] | Train Loss: 0.8763, Train Err: 1.5915 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:20 | Epoch [235/300] | Train Loss: 0.8687, Train Err: 1.5881 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:21 | Epoch [236/300] | Train Loss: 0.8750, Train Err: 1.5958 cm | Val Loss: 1.0720, Val Err: 1.7644 cm
+2026-04-22 13:16:21 | Epoch [237/300] | Train Loss: 0.8893, Train Err: 1.6063 cm | Val Loss: 1.0719, Val Err: 1.7643 cm
+2026-04-22 13:16:22 | Epoch [238/300] | Train Loss: 0.8682, Train Err: 1.5886 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:22 | Epoch [239/300] | Train Loss: 0.8630, Train Err: 1.5837 cm | Val Loss: 1.0717, Val Err: 1.7641 cm
+2026-04-22 13:16:22 | Epoch [240/300] | Train Loss: 0.8794, Train Err: 1.5974 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:23 | Epoch [241/300] | Train Loss: 0.8632, Train Err: 1.5818 cm | Val Loss: 1.0717, Val Err: 1.7641 cm
+2026-04-22 13:16:23 | Epoch [242/300] | Train Loss: 0.8862, Train Err: 1.6035 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:24 | Epoch [243/300] | Train Loss: 0.8737, Train Err: 1.5925 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:24 | Epoch [244/300] | Train Loss: 0.8681, Train Err: 1.5882 cm | Val Loss: 1.0714, Val Err: 1.7638 cm
+2026-04-22 13:16:24 | Epoch [245/300] | Train Loss: 0.8717, Train Err: 1.5907 cm | Val Loss: 1.0716, Val Err: 1.7640 cm
+2026-04-22 13:16:25 | Epoch [246/300] | Train Loss: 0.8739, Train Err: 1.5924 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:25 | Epoch [247/300] | Train Loss: 0.8758, Train Err: 1.5964 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:26 | Epoch [248/300] | Train Loss: 0.8700, Train Err: 1.5888 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:16:26 | Epoch [249/300] | Train Loss: 0.8816, Train Err: 1.6006 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:26 | Epoch [250/300] | Train Loss: 0.8753, Train Err: 1.5955 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:16:27 | Epoch [251/300] | Train Loss: 0.8692, Train Err: 1.5882 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:27 | Epoch [252/300] | Train Loss: 0.8771, Train Err: 1.5958 cm | Val Loss: 1.0718, Val Err: 1.7642 cm
+2026-04-22 13:16:28 | Epoch [253/300] | Train Loss: 0.8712, Train Err: 1.5896 cm | Val Loss: 1.0717, Val Err: 1.7641 cm
+2026-04-22 13:16:28 | Epoch [254/300] | Train Loss: 0.8724, Train Err: 1.5925 cm | Val Loss: 1.0718, Val Err: 1.7643 cm
+2026-04-22 13:16:28 | Epoch [255/300] | Train Loss: 0.8670, Train Err: 1.5855 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:29 | Epoch [256/300] | Train Loss: 0.8647, Train Err: 1.5844 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:29 | Epoch [257/300] | Train Loss: 0.8892, Train Err: 1.6067 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:30 | Epoch [258/300] | Train Loss: 0.8682, Train Err: 1.5889 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:30 | Epoch [259/300] | Train Loss: 0.8726, Train Err: 1.5919 cm | Val Loss: 1.0710, Val Err: 1.7634 cm
+2026-04-22 13:16:30 | Epoch [260/300] | Train Loss: 0.8660, Train Err: 1.5865 cm | Val Loss: 1.0711, Val Err: 1.7636 cm
+2026-04-22 13:16:31 | Epoch [261/300] | Train Loss: 0.8746, Train Err: 1.5938 cm | Val Loss: 1.0714, Val Err: 1.7638 cm
+2026-04-22 13:16:31 | Epoch [262/300] | Train Loss: 0.8797, Train Err: 1.5973 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:32 | Epoch [263/300] | Train Loss: 0.9030, Train Err: 1.6188 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:32 | Epoch [264/300] | Train Loss: 0.8673, Train Err: 1.5861 cm | Val Loss: 1.0714, Val Err: 1.7638 cm
+2026-04-22 13:16:32 | Epoch [265/300] | Train Loss: 0.8612, Train Err: 1.5817 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:33 | Epoch [266/300] | Train Loss: 0.8788, Train Err: 1.5974 cm | Val Loss: 1.0716, Val Err: 1.7640 cm
+2026-04-22 13:16:33 | Epoch [267/300] | Train Loss: 0.8703, Train Err: 1.5907 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:16:34 | Epoch [268/300] | Train Loss: 0.8982, Train Err: 1.6141 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:34 | Epoch [269/300] | Train Loss: 0.8756, Train Err: 1.5947 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:34 | Epoch [270/300] | Train Loss: 0.8713, Train Err: 1.5918 cm | Val Loss: 1.0714, Val Err: 1.7638 cm
+2026-04-22 13:16:35 | Epoch [271/300] | Train Loss: 0.8646, Train Err: 1.5848 cm | Val Loss: 1.0714, Val Err: 1.7638 cm
+2026-04-22 13:16:35 | Epoch [272/300] | Train Loss: 0.8669, Train Err: 1.5857 cm | Val Loss: 1.0714, Val Err: 1.7639 cm
+2026-04-22 13:16:36 | Epoch [273/300] | Train Loss: 0.8799, Train Err: 1.5991 cm | Val Loss: 1.0716, Val Err: 1.7640 cm
+2026-04-22 13:16:36 | Epoch [274/300] | Train Loss: 0.8748, Train Err: 1.5930 cm | Val Loss: 1.0717, Val Err: 1.7641 cm
+2026-04-22 13:16:36 | Epoch [275/300] | Train Loss: 0.8698, Train Err: 1.5908 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:37 | Epoch [276/300] | Train Loss: 0.8661, Train Err: 1.5846 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:37 | Epoch [277/300] | Train Loss: 0.8558, Train Err: 1.5763 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:38 | Epoch [278/300] | Train Loss: 0.8748, Train Err: 1.5956 cm | Val Loss: 1.0714, Val Err: 1.7638 cm
+2026-04-22 13:16:38 | Epoch [279/300] | Train Loss: 0.8838, Train Err: 1.6008 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:39 | Epoch [280/300] | Train Loss: 0.8767, Train Err: 1.5955 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:39 | Epoch [281/300] | Train Loss: 0.8666, Train Err: 1.5864 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:39 | Epoch [282/300] | Train Loss: 0.8824, Train Err: 1.6014 cm | Val Loss: 1.0714, Val Err: 1.7639 cm
+2026-04-22 13:16:40 | Epoch [283/300] | Train Loss: 0.8612, Train Err: 1.5822 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:40 | Epoch [284/300] | Train Loss: 0.8753, Train Err: 1.5938 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:41 | Epoch [285/300] | Train Loss: 0.8728, Train Err: 1.5919 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:41 | Epoch [286/300] | Train Loss: 0.8710, Train Err: 1.5923 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:41 | Epoch [287/300] | Train Loss: 0.8830, Train Err: 1.6015 cm | Val Loss: 1.0714, Val Err: 1.7638 cm
+2026-04-22 13:16:42 | Epoch [288/300] | Train Loss: 0.8678, Train Err: 1.5871 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:42 | Epoch [289/300] | Train Loss: 0.8735, Train Err: 1.5953 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:43 | Epoch [290/300] | Train Loss: 0.8688, Train Err: 1.5882 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:43 | Epoch [291/300] | Train Loss: 0.8695, Train Err: 1.5878 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:43 | Epoch [292/300] | Train Loss: 0.8758, Train Err: 1.5951 cm | Val Loss: 1.0715, Val Err: 1.7639 cm
+2026-04-22 13:16:44 | Epoch [293/300] | Train Loss: 0.8740, Train Err: 1.5914 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:44 | Epoch [294/300] | Train Loss: 0.8697, Train Err: 1.5887 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:44 | Epoch [295/300] | Train Loss: 0.8792, Train Err: 1.5982 cm | Val Loss: 1.0713, Val Err: 1.7638 cm
+2026-04-22 13:16:45 | Epoch [296/300] | Train Loss: 0.8814, Train Err: 1.6018 cm | Val Loss: 1.0713, Val Err: 1.7637 cm
+2026-04-22 13:16:45 | Epoch [297/300] | Train Loss: 0.8700, Train Err: 1.5894 cm | Val Loss: 1.0715, Val Err: 1.7640 cm
+2026-04-22 13:16:46 | Epoch [298/300] | Train Loss: 0.8632, Train Err: 1.5830 cm | Val Loss: 1.0714, Val Err: 1.7639 cm
+2026-04-22 13:16:46 | Epoch [299/300] | Train Loss: 0.8735, Train Err: 1.5923 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:46 | Epoch [300/300] | Train Loss: 0.8702, Train Err: 1.5899 cm | Val Loss: 1.0716, Val Err: 1.7641 cm
+2026-04-22 13:16:46 | ============== 进入独立测试推理阶段 (Test Phase) ==============
+2026-04-22 13:16:46 | -> 最终测试集 MSE 损失: 1.0815
+2026-04-22 13:16:46 | -> 最终测试集 物理重组平均误差 (Volumetric Mean Euclidean Distance): 1.7917 cm
+2026-04-22 13:16:46 | [*] 生成 Volumetric 质心提取误差散点图像...
+2026-04-22 13:16:47 | [*] 3D 可视化图像保存成功: 3d_localization_result.png。全流程日志已经锁存在 training_process.log 中！

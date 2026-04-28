@@ -1,0 +1,1070 @@
+ARTICLE IN PRESS
+https://doi.org/10.1038/s43856-025-01332-5
+Received: 26 May 2025
+Accepted: 10 December 2025
+Cite this article as: Vicente-Puig, J.,
+Chamorro-Servent, J., Zacur, E. et al.
+Volumetric non-invasive cardiac
+mapping for accessible global
+arrhythmia characterization.
+Commun Med (2026). https://doi.org/
+10.1038/s43856-025-01332-5
+Jorge Vicente-Puig, Judit Chamorro-Servent, Ernesto Zacur, Inés Llorente-Lipe, Marta
+Martínez-Pérez, Jorge Sánchez, Jana Reventos-Presmanes, Ivo Roca-Luque, Lluís Mont,
+Felipe Atienza, Andreu M. Climent, Maria S. Guillem & Ismael Hernández-Romero
+We are providing an unedited version of this manuscript to give early access to its
+findings.  Before final  publication, the manuscript will undergo further editing. Please
+note there may be errors present which affect  the content, and all legal disclaimers
+apply.
+If this paper is publishing under a Transparent Peer Review model then Peer
+Review reports will publish with the final  article.
+© The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing,
+adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source,
+provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included
+in the article's Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article's Creative
+Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission
+directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+Communications Medicine
+Article in Press
+Volumetric non-invasive cardiac mapping for
+accessible global arrhythmia characterization
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+Volumetric Non-Invasive Cardiac Mapping for1
+Accessible Global Arrhythmia Characterization2
+Jorge Vicente-Puig1,2, Judit Chamorro-Servent 1, Ernesto Zacur 2, In ´es Llorente-Lipe3,3
+Marta Mart´ ınez3, Jorge Sanchez 4,5,6, Jana Revent ´os2,3,7, Ivo Roca-Luque 7, Lluis Mont 7,4
+Felipe Atienza8,9,10, Andreu M. Climent 2,3, Maria S. Guillem 2,3, and Ismael5
+Hern ´andez-Romero2,3,*
+6
+1Universitat Aut `onoma de Barcelona, Spain7
+2Corify Care S.L, Madrid, Spain8
+3IT ACA Institute, Universitat Polit`ecnica de Val `encia, Valencia, Spain9
+4Centro de Investigaci ´on e Innovaci ´on en Bioingenier ´ıa, Universidad Politecnica de Valencia, Valencia, Spain10
+5Institute of biomedical engineering, Karlsruhe Institute of T echnology , Karlsruhe, Germany11
+6Universidad Internacional de Valencia, Valencia, Spain12
+7Arrhythmia Section, Cardiology Department, Hospital Cl ´ınic, Universitat de Barcelona, Barcelona, Catalonia, Spain13
+8Department of Cardiology , Hospital General Universitario Gregorio Mara ˜n ´on, Instituto de Investigaci ´on Sanitaria14
+Gregorio Mara ˜n ´on (IISGM), Madrid, Spain15
+9Centro de Investigaci ´on Biom ´edica en Red de Enfermedades Cardiovasculares (CIBERCV), Madrid, Spain16
+10School of Medicine, Universidad Complutense de Madrid, Madrid, Spain17
+*Corresponding author, ismael.hernandez@corifycare.com18
+ABSTRACT19
+Background: Cardiac arrhythmias are a major cause of morbidity and mortality increasing the risk of stroke, heart failure, and
+sudden cardiac death. Imageless electrocardiographic Imaging has emerged as an accessible non-invasive alternative for
+cardiac electrical mapping from body surface potentials. However, conventional electrocardiographic imaging is restricted to
+epicardial reconstructions, reducing its reliability in accurately identifying arrhythmias arising from deeper myocardial structures.
+We aim to overcome this limitation by reconstructing three-dimensional cardiac activity .
+Methods: We introduce a volumetric formulation, which extends beyond epicardial potential estimation by solving
+an inverse source problem using Green’s functions. This technique enables three-dimensional reconstructions of cardiac
+activation, improving arrhythmia localization in anatomically complex regions. We evaluate the method on simulated premature
+ventricular beats and on four patients representing clinical challenges, including a premature ventricular contraction from the
+right ventricular outflow tract, a left bundle branch block, a ventricular tachycardia, and a Wolff-Parkinson-White. We also
+assess performance on an open-source dataset for myocardial infarction estimation.
+Results: Our results indicate that volumetric electrocardiographic imaging reconstructs three-dimensional activation
+and enhances the localization of arrhythmia origins, yielding a 59.3% reduction in geodesic error between the estimated and
+simulated origins compared to surface-only approaches. In patient cases, the recovered activation patterns are consistent with
+the clinical diagnoses.
+Conclusions: Imageless volumetric electrocardiographic imaging enables non-invasive, accessible, three-dimensional
+mapping of cardiac activation, addressing a fundamental limitation of surface-restricted methods. This capability may support
+more accurate pre-procedural planning, may help guide ablation targets, and could refine selection and optimization of cardiac
+resynchronization therapy candidates.
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+Plain Language Summary42
+Heart rhythm disorders are common and often require invasive procedures to be diagnosed and treated. To reduce that need, advanced43
+non-invasive methods such as electrocardiographic imaging use signals from chest sensors, the person’s body geometry, and a physics-based44
+computational model to create maps of the heart’s electrical activity. Most current maps cover only the heart’s surface. We developed a45
+non-invasive approach that maps activation within the heart muscle in three dimensions. We tested it in computer simulations, in four patients46
+with representative rhythm problems, and on a public dataset from people with heart problems. We show that it identifies where abnormal47
+beats start more accurately than surface-only maps and agrees with clinical assessments. In the future studies with larger cohorts will aim to48
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+evaluate whether this technique can improve planning for operations and help when selecting possible approaches for treatments.49
+Introduction50
+Cardiac arrhythmias affect one in three adults 1 and pose significant health risks, including stroke, heart failure, and sudden51
+cardiac death. Conditions such as atrial fibrillation (AF), ventricular tachycardia (VT), and conduction disorders often require52
+medical or interventional treatments. These conditions contribute substantially to healthcare costs, accounting for 2–4% of total53
+annual healthcare expenditure in Europe 2 and resulting in an annual cost exceeding C13.5 billion3, 4. These challenges, which54
+are particularly acute in resource-constrained environments facing limited access to specialized diagnostics and care, emphasize55
+the need for improved diagnosis and treatment strategies.56
+57
+Current treatments, including anti-arrhythmic medications and catheter-based ablation, have limited efficacy and notable58
+drawbacks. Medications often fail due to low success rates and side effects 5, while electroanatomical mapping and ablation59
+require invasive procedures with risks, repeat interventions, and limited insight into epicardial or mid-myocardial activity 6.60
+These limitations underscore the urgent need for advanced, non-invasive mapping technologies to enhance arrhythmia diagnosis,61
+guide treatment, and improve clinical outcomes.62
+63
+In recent years, Electrocardiographic Imaging (ECGI) has emerged as a promising non-invasive technology for estimating64
+the electrical activity of the heart by recording body surface potentials from multiple electrodes placed on the torso 7, 8. Unlike65
+standard electrocardiogram (ECG), which provides only indirect information about cardiac activation sequences, ECGI allows66
+estimating the distribution of electrical potentials over the epicardial surface, offering a high-resolution map of arrhythmic67
+activity. This technique has been particularly valuable for localizing atrial and ventricular arrhythmogenic substrates, aiding68
+in the identification of focal and reentrant circuits in conditions such as AF 9, atrial tachycardia (A T)10, VT11, and premature69
+ventricular contractions (PVCs) 12 among others13. Additionally, ECGI has played a role in guiding personalized ablation70
+strategies and in assessing conduction disorders such as Left Bundle Branch Block (LBBB) and ventricular dyssynchrony 13.71
+The clinical relevance of ECGI has recently been acknowledged in clinical guidelines, particularly for its potential role in the72
+management of AF14 and CRT15.73
+74
+One of the main limitations of ECGI systems is their reliance on cardiac imaging modalities, such as computed tomog-75
+raphy (CT) or magnetic resonance imaging (MRI), to accurately map electrode positions onto cardiac geometries. This76
+requirement not only increases procedural time but also adds significant costs, posing a major barrier to clinical adoption,77
+especially in resource-constrained environments. To mitigate the need for CT/MRI ECGI systems capable of estimating cardiac78
+geometry without dedicated imaging, known as Imageless ECGI, have been developed 16, 17. These systems facilitate the rapid79
+generation of cardiac maps, improving accessibility and cost-effectiveness. Our volumetric ECGI pipeline builds on these80
+imageless systems and therefore enables volumetric cardiac estimation without the additional costs of cardiac imaging, while81
+running on standard hardware. These features facilitate adoption in diverse clinical contexts, with particular relevance to82
+resource-constrained settings.83
+84
+However, both traditional and imageless ECGI typically remain limited to epicardial reconstructions 18, 19. This restricts their85
+clinical utility when arrhythmogenic substrates reside deeper within the myocardium, making it difficult to accurately resolve86
+activation details crucial for certain conditions. For instance, while ECGI aids in localizing PVCs 12, precisely identifying their87
+origin from complex, deep structures like the septal region of the Right V entricular Outflow Tract (RVOT) remains challenging88
+using only surface-based epicardial potentials 8, 20. Similarly, assessing LBBB 13 with epicardial ECGI provides limited insight89
+into the full transmural activation sequence relevant for cardiac resynchronization therapy optimization. Mapping of ventricular90
+tachycardia (VT) circuits with ECGI has been explored, particularly to guide noninvasive ablation procedures 21, 22, yet these91
+studies have focused almost exclusively on epicardial reentrant pathways, offering little insight into deeper intramural circuits.92
+Furthermore, identifying accessory pathways (e.g., in Wolff-Parkinson-White (WPW) syndrome) often relies predominantly93
+on ECG interpretation or invasive studies, as epicardial mapping alone may not capture the complete conduction pattern 13.94
+Although strategies extending ECGI beyond the epicardium, using action potentials 23, electric potentials24, or other inverse95
+methods25, 26 have been proposed, they lack widespread clinical adoption. Reliably reconstructing activation throughout the96
+myocardial volume remains a significant technical hurdle limiting their application.97
+98
+To overcome these limitations, we propose a novel volumetric ECGI approach, by explicitly modelling cardiac sources99
+within the Poisson-based formulation, enabling the estimation of three-dimensional activation patterns throughout the entire100
+myocardium. This inherently allows for the simultaneous reconstruction of activation across multiple cardiac chambers (e.g.,101
+2/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+atria and ventricles). This methodology is based on Green’s functions to describe the transfer between body surface potentials102
+and myocardial electrical activity, providing a more comprehensive understanding of cardiac excitation patterns in a complete103
+representation of the heart.104
+105
+In this study, we present a volumetric electrocardiographic imaging (ECGI) approach to estimate cardiac sources, enabling106
+three-dimensional reconstruction of activation throughout the myocardium. The method is validated on simulations of premature107
+ventricular contractions (PVCs) initiated at multiple sites, and it localizes the origin of abnormal beats more accurately than a108
+classical surface-based ECGI approach. On patient data of different pathologies and on an open myocardial infarction dataset,109
+it recovers activation patterns and infarct-related abnormalities that align with clinical assessments. These results indicate110
+that volumetric ECGI provides reliable non-invasive mapping across diverse scenarios. This capability may support more111
+precise pre-procedural planning, guides ablation targets, and may refine selection for cardiac resynchronization therapy, while112
+potentially reducing reliance on invasive procedures, an especially relevant benefit in resource-limited settings.113
+Methods114
+The volumetric ECGI system allows for the reconstruction of three-dimensional cardiac electrical activity by integrating115
+body surface potential recordings with patient-specific anatomical models. This process consists of geometry registration,116
+signal acquisition, computation of the volumetric transfer matrix, and estimation of cardiac sources, ultimately leading to the117
+generation of activation maps (Figure 1).118
+Figure 1. Workflow of volumetric ECGI technology. The process begins with body surface potential acquisition using a
+multi-electrode vest, capturing electrical signals from the torso. Simultaneously, patient-specific cardiac and torso geometries
+are estimated. These data are processed through a volumetric transfer matrix, enabling the estimation of cardiac sources
+throughout the myocardium. Finally, local activation times are computed, generating three-dimensional activation maps that
+depict the electrical wave propagation within the heart.
+119
+To acquire the input data, including both electrical signals and geometries, we use the ECGI system (ACORYS MAPPING120
+SYSTEM, Corify Care SL, Madrid, Spain). A 128-electrode vest is placed on the patient’s torso, ensuring stable and accurate121
+measurements. Each electrode allows the recording surface potentials providing a high spatial resolution at the torso, facilitating122
+the reconstruction of cardiac activity. However, some electrodes may be excluded due to excessive noise or poor contact,123
+based on clinical considerations. To enhance signal quality, noise filtering and baseline correction are applied, improving the124
+signal-to-noise ratio (SNR) and ensuring robust data for further processing.125
+126
+Once the signals are recorded, the next step is to define the anatomical structures required for cardiac activity estimation. Both127
+the external torso surfaces and internal cardiac structures, such as the atria and ventricles, play a crucial role in this process. The128
+torso geometry is reconstructed using photogrammetry, capturing electrode positions and surface topology, which serves as the129
+foundation for subsequent cardiac modelling. Then, cardiac geometry is estimated through a Statistical Shape Model (SSM) 27,130
+generating a patient-specific representation of the heart. While simulations inherently provide detailed internal geometries,131
+patient-specific reconstructions rely on shape models to estimate cardiac structures in real-time. By removing the reliance on132
+CT or MRI scans, this approach expands its clinical applicability.133
+3/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+134
+Upon defining the geometry, a transfer matrix is computed to describe the relationship between surface potentials and135
+myocardial electrical activity28, 29, which allows for the cardiac source reconstruction. Traditional ECGI methodologies, often136
+referred to as epicardial ECGI, rely on the theory of electrical passive conductors and thus solve a Cauchy problem for Laplace’s137
+equation to estimate potentials on intermediate surfaces between the heart and torso 29. In contrast, the proposed volumetric138
+ECGI is formulated as a linear inverse source problem, explicitly estimating cardiac sources that represent the propagating139
+wavefront through the entire heart. This methodology is grounded in the theory of electric volume conductors, described by140
+Poisson’s equation, and relies on Green’s functions30 to model the transfer between electrode potentials and cardiac sources.141
+Consequently, this approach enables a three-dimensional estimation of electrical activity across epicardial, endocardial, and142
+myocardial regions. Moreover, this formulation allows the incorporation of anatomically detailed chambers, such as both atria143
+and ventricles, ensuring a more comprehensive representation of cardiac structures.144
+145
+To further refine the reconstruction, an optimization algorithm, such as Tikhonov regularization 31, is applied to identify146
+the most plausible electrical activity that matches the electrode recordings. This process allows to compute clinically relevant147
+information, including Local Activation Times (LA Ts) in regular rhythms. The mathematical formulation and implementation148
+of this inverse problem are detailed in the following subsections.149
+Computational dataset150
+This study was validated using both simulated and patient data, incorporating a dataset of 16 simulated Premature V entricular151
+Contractions (PVCs) and four patients diagnosed with PVCs, Left Bundle Branch Block (LBBB), V entricular Tachycardia (VT)152
+and Wolff-Parkinson-White (WPW) syndrome .153
+154
+Simulated data was generated using realistic anatomical ventricular meshes aligned with torso geometries according to155
+anatomical constraints 32, 33, incorporating structures like lungs, blood pools, and the liver. The extracellular medium was156
+considered isotropic, and conductivity for the blood, lungs, liver, and torso were 0.7S/m , 0.0389S/m , 0.1667S/m , and 0.8S/m ,157
+respectively32. V entricular mesh, with an average edge length of 350 µm, included myocyte orientation modeled via rule-based158
+methods34. The bidomain model was solved using openCARP 35 to simulate the electrical propagation in the ventricular159
+myocardium and the electrical fields across the torso.160
+161
+For ECGI computation, a reduced torso surface with an average edge length of 13.22± 2.41 mm was used. epicardial162
+ECGI utilized a reduced ventricular surface ( 2.28± 0.38 mm edge length), whereas volumetric ECGI employed a tetrahedral163
+ventricular myocardial mesh ( 3.53± 0.75 mm edge length). 128 electrode locations were selected to match the vest placement,164
+leading to a dataset of 16 PVC simulations: 6 originating from the ventricular base, 6 from the septum, and 4 from the free wall.165
+Clinical dataset166
+Four patients (ages 50-80) were registered with ECGI using a 128-lead system (ACORYS MAPPING SYSTEM, Corify Care167
+SL, Madrid, Spain). Patient 1 was registered at Hospital Gregorio Marañón and patients 2, 3 and 4 were registered at Hospital168
+Clínic de Barcelona . The study received ethical approval, and informed consent was obtained. All patients were registered169
+under the study protocol SA VE-COR (NCT05772182). This was a multicentric study approved by the institutional review170
+boards/ethics committees of Hospital Universitario Gregorio Marañón (internal code: SA VE-COR) and Hospital Clínic de171
+Barcelona (internal code: HCB/2022/0710).172
+173
+174
+Patient 1, presented with ventricular extrasystole, which was initially managed with beta-blockers. The arrhythmia was175
+successfully eliminated following catheter ablation in the right ventricular outflow tract (RVOT). Patient 2, was diagnosed with176
+Left Bundle Branch Block (LBBB) and underwent cardiac resynchronization therapy (CRT). ECGI mapping captured the con-177
+duction pattern, and monopolar and biventricular stimulation were performed to achieve ventricular synchronization. Patient 3,178
+presented with sustained ventricular tachycardia. Preprocedural fibrosis substrate detection using ADAS 3D identified a fibrotic179
+region located on the basal part of the septal wall of the left ventricle. Patient 4, was diagnosed with Wolff-Parkinson-White180
+(WPW) syndrome, characterized by an accessory pathway bypassing the Purkinje system. The pathway was localized through181
+catheter analysis in the postero-septal region of the ventricle, confirming the diagnosis.182
+183
+To enhance comparison with previous studies and explore the viability of myocardial infarction detection two patients184
+from the 2007 Physionet Challenge of Computation of Cardiology congress were included 36. The 2007 PhysioNet Challenge185
+data were originally collected at Glasgow Western Infirmary (UK) under West Ethics Committee approval, where written186
+informed consent was obtained from all patients. Anonymized electrocardiographic and MRI data were made available for the187
+4/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+Challenge37. Body surface potential recordings were obtained at 120 anatomical sites, following the protocol established by188
+Dalhousie University. Each dataset consisted of a single averaged PQRST complex, sampled at 2 kHz. V entricular and torso189
+geometries were extracted and processed using proprietary software.190
+ECGI system191
+Although simulations provide exact geometries and electrical signals, patient data require a detailed description of the ECGI192
+system used for acquisition. ECGI relies on two primary types of input data: geometrical information and electrical signals.193
+Geometrical information consists of patient-specific torso and heart surfaces, enabling accurate reconstruction of cardiac194
+activity. Electrical signals are recorded from electrodes placed on the torso, providing a high-resolution mapping of surface195
+electrical activity.196
+197
+The sensor vest is a high-density electrode array with 128 silver electrodes that enable simultaneous mapping of surface198
+electrical activity across the patient’s entire torso. The vest is radiolucent and contains four patches that cover the anterior199
+and posterior left and right surfaces of the torso. Each electrode features a QR code on the front, allowing for automatic200
+electrode position identification. The vest is flexible, allowing custom adaptation to individual torso shapes and modifications201
+for compatibility with other electrophysiological systems used in clinical practice. Once the vest is in place, photogrammetry202
+scanning is performed to obtain a detailed 3D representation of the patient’s torso, including electrode positions which are203
+automatically located with the QR code. This torso representation is then converted into a triangular mesh, forming the basis204
+for subsequent numerical computations. The cardiac geometry, estimated using a Statistical Shape Model (SSM) 27, is then205
+converted into one or multiple triangular meshes for further computational processing.206
+207
+The electrode vest is connected to the biopotential amplifier, which is an isolated 128-channel device responsible for amplifying208
+and digitizing the electrical signals collected by the electrodes. These signals form a Body Surface Potential Map (BSPM),209
+providing high spatial resolution of electrical activity on the torso surface. Electrodes with excessive noise or poor contact210
+may be excluded based on clinical considerations. Then, the recorded signals are first processed with a comb filter at 50 Hz,211
+which eliminates powerline interference and its three first harmonics. Next, a 10th-order Butterworth low-pass filter at 40 Hz212
+is applied to attenuate higher-frequency noise. Finally, a high-pass filter at 0.67 Hz is used to remove baseline wander. For213
+simulated data, Gaussian noise is added at a 20 dB signal-to-noise ratio (SNR), followed by 10th-order Butterworth low-pass214
+filter with a cut-off frequency of 50Hz.215
+Epicardial reconstruction216
+Electrocardiographic Imaging (ECGI) is formulated as an inverse problem in which body surface potentials are used to estimate217
+cardiac electrical activity. Conventional ECGI approaches primarily rely on surface-based estimations of the electric potential.218
+Due to the inherent challenges in accurately estimating the electric potential beyond the epicardium, we focus on reconstructing219
+epicardial potentials.220
+221
+The body is modelled as a homogeneous, quasi-static volume conductor with uniform conductivity to simplify the mathematical222
+formulation. Since the heart is excluded from the domain of interest, there are no primary electrical sources within this region.223
+Under these assumptions, the inverse problem of reconstructing epicardial potentials from body surface potentials is formulated224
+as a Cauchy problem for Laplace’s equation:225
+−∇2φ (x)= 0, x ∈ ΩB, (1)
+φ (x)= g(x), x ∈ Γ, (2)
+∂nT φ (x)= 0, x ∈ ∂ Ω, (3)
+where φ denotes the electric potential, g represents the recorded or simulated body surface potentials, and ΩB is the domain226
+enclosed between the torso surface T and the heart surface H, such that ∂ ΩB = T ∪ H and T ∩ H = /0. The set Γ ⊂ ∂ Ω227
+corresponds to the electrode locations, ∂ Ω = T to the torso surface, and ∂nT represents the normal derivative at the torso surface.228
+229
+To solve this problem, we discretize the Cauchy problem using the Boundary Element Method (BEM) 29, yielding a transfer230
+matrix that relates the torso potentials to heart potentials via the linear system given:231
+Ah = g, (4)
+where A ∈ RM×N is the transfer matrix, h ∈ RN×T represents the heart potentials, and g ∈ RM×T represents the measured body232
+surface potentials. Here, N denotes the number of nodes on the heart surface, M the number of electrodes, and T the number of233
+5/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+temporal samples.234
+235
+Due to the ill-posed nature of the inverse problem, directly solving this linear system with standard numerical methods236
+results in unstable solutions. Therefore, regularization techniques must be applied to obtain a physiologically meaningful237
+reconstruction, as discussed in the specialized literature 31. In our numerical experiments, we employ zero-order Tikhonov regu-238
+larization38, which balances the data-fitting term with constraints on the solution magnitude, ensuring stability and robustness:239
+240
+ˆh = arg min
+(
+∥Ah− g∥2
+2 + λ ∥h∥2
+2
+)
+, (5)
+where ∥·∥2 denotes the l2-norm, and λ ∈ R is the regularization parameter. The optimal value of λ is determined using the241
+L-curve criterion39, 40, a method widely used in ECGI to achieve a balance between solution stability and accuracy.242
+Volumetric reconstruction243
+We propose a volumetric ECGI formulation that reconstructs cardiac sources throughout the myocardial volume based on244
+the mathematical framework of Poisson’s equation. By explicitly considering volumetric cardiac sources f (x), this approach245
+enables the estimation of three-dimensional activation patterns, overcoming the limitations of surface-based methods.246
+247
+The torso is modelled as a homogeneous, quasi-static volume conductor with uniform conductivity to simplify the mathematical248
+formulation of the volumetric ECGI problem. Based on established biophysical models 28, 41, we formulate the inverse problem249
+of reconstructing cardiac electrical sources from body surface potentials using the following equations:250
+−∇ 2φ(x)= f (x), x ∈ Ω, (6)
+φ(x)= g(x), x ∈ Γ, (7)
+∂nT φ(x)= 0, x ∈ ∂Ω, (8)
+∫
+Ω
+f (x)dV = 0, (9)
+where φ denotes the electric potential, g the recorded or simulated body surface potentials, f the cardiac sources that can only251
+be non-zero in the heart, Ω the domain encompassing the body with boundary ∂Ω being the torso surface, dV the standard252
+Cartesian measure d3x on Ω, and Γ ⊂ ∂Ω the electrode locations. The final equation ensures the cardiac sources satisfy the253
+existence condition at each time instant.254
+255
+Unlike the Cauchy problem (1-3), the domain Ω in volumetric ECGI includes the heart, whereas the domain ΩB in epi-256
+cardial ECGI does not. Consequently, Poisson’s equation (6) replaces Laplace’s equation (1) by incorporating the cardiac257
+sources f on the right-hand side. These cardiac sources can be derived from a simplified bidomain formulation coupled with a258
+representation of the passive volume conductor between the heart and the torso surfaces 41. This leads to a concrete expression259
+for the cardiac sources as a surrogate of the action potential:260
+f (x)=
+{
+∇ ·(σi(x)∇Vm(x)), x ∈ ΩH ,
+0, x ∈ Ωo.
+where Vm denotes the action potential, σi the intracellular conductivity tensor, ΩH the heart volume and Ω0 the extramyocardial261
+domain. This expression represents the net current source density (units: A/cm 3), which corresponds to the divergence of a262
+current density modulated by the intracellular conductivity tensor. The formulation enables the estimation of a scalar field that,263
+although not directly measurable, implicitly encodes the heart’s conductivity properties and the timing of cellular activation. By264
+estimating this scalar field of sources and sinks, rather than the current density vector, our formulation simplifies the inverse265
+problem while retaining essential electrophysiological information. Figure 2 provides a first visual reference: the cardiac source266
+is shown alongside the action potential and the extracellular electric potential, enabling side-by-side inspection of their shapes.267
+268
+To implement the volumetric reconstruction, we discretize the domain Ω using a tetrahedral mesh generated from the269
+triangulated surfaces of the torso and heart. The key contribution of this methodology is the use of Green’s functions under270
+Neumann boundary conditions30, 42, which provide a mathematical framework for relating body surface potentials to volumetric271
+cardiac sources, while respecting the intrinsic physical constraints of the electrophysiological system.272
+273
+These functions define a linear system that connects electrode measurements to cardiac sources:274
+Bf = g, (10)
+6/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+Figure 2. Comparison of local activation times (LA Ts) derived from different cardiac variables in a simulated PVC beat. The
+top row presents the governing equation of electrical propagation in the body, with each highlighting the variable under
+analysis. Middle row shows spatial maps of the variable at a fixed time instant together with temporal traces at a fixed
+myocardial location. Bottom row shows the derived LA T maps. LA Ts are computed as the time of maximum upstroke for the
+action potential, and as the time of maximum positive rate of deflection for both the cardiac source and the electric potential.
+Although the variables differ in physical meaning, all provide consistent activation patterns across the myocardium.
+where B ∈ RM×P is the transfer matrix, f ∈ RP×T represents the cardiac sources, and g ∈ RM×T represents the measured body275
+surface potentials. Here, P denotes the number of nodes of the heart volume, M the number of electrodes, and T the number of276
+temporal samples.277
+278
+Each element B(i, j) of the transfer matrix B is given by the Green’s function G(yi, x j), which are solutions to the partial279
+differential equation:280
+−∇2G(yi, x)= δyi (x), x ∈ Ω,
+∂nG(yi, x)= − 1
+Area , x ∈ ∂ Ω,
+where Area is the area of the torso surface, and δyi is the Dirac delta function centered at the torso electrode location yi. These281
+functions capture how cardiac sources influence the potential measured on the torso surface.282
+283
+Numerically, these relationships are computed using the finite element method (FEM), which solves Poisson’s equation284
+within the discretized heart and torso geometries. Unlike the epicardial ECGI, where the transfer matrix A maps torso potentials285
+to epicardial potentials, the volumetric formulation extends this mapping with transfer matrix B to the full cardiac volume.286
+Consequently, the unknowns in the inverse problem are no longer epicardial potentials h, but rather the cardiac sources f .287
+288
+7/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+As with the epicardial formulation, the ill-posed nature of the inverse problem necessitates regularization to prevent un-289
+stable solutions. We apply zero-order Tikhonov regularization 38 to ensure stability:290
+ˆf = arg min
+Mf =0
+(
+∥Bf − g∥2
+2 + λ ∥f ∥2
+2
+)
+, (11)
+where M enforces the existence condition of the cardiac sources, and λ ∈ R is determined using the L-curve criterion 39, 40.291
+Local activation times292
+In the final step of our methodology, the estimated cardiac sources are post-processed to compute local activation times (LA Ts).293
+LA Ts can be extracted from various electrophysiological variables, including action potentials and electric potentials. In our294
+formulation, the estimated cardiac sources act as a surrogate of the depolarization wavefront: they concentrate in a narrow295
+band that sweeps through the myocardium, separating activated from resting tissue, and at any voxel produce a brief peak as296
+activation arrives. Accordingly, we define the LA T as the time of the maximum positive rate of deflection (temporal slope) of297
+the cardiac source signal, yielding a physiologically grounded, visually intuitive marker consistent with LA Ts derived from298
+extracellular potentials and action-potential upstrokes (Fig. 2).299
+300
+To compute LA Ts from the estimated cardiac sources, we first apply a low-pass filter at each node of the heart tessellation301
+to smooth temporal signals. Next, the activation time computation method 43 transforms each reconstructed signal into a sum of302
+sinusoidal wavelets, weighting negative slope time samples proportionally to their slope amplitude. The activation time is then303
+defined as the instant corresponding to the maximum amplitude of the transformed signal.304
+305
+These LA T maps represent the temporal sequence of cardiac activation, which is crucial for replicating the electrophysi-306
+ological dynamics of the heart. In epicardial ECGI, activation data is mapped onto the triangulation corresponding to the307
+epicardium, restricting visualization to the outermost cardiac surface. In contrast, volumetric ECGI estimates activation data308
+across the entire tetrahedralization, allowing for multiple visualizations of both epicardial, mid-myocardial and endocardial309
+activation patterns.310
+311
+To identify the origin of PVCs in ECGI reconstructions, using both epicardial and volumetric methods, we defined the site312
+of earliest activation as the centroid of the subset of nodes with local activation times below the 10 th percentile. This approach313
+provides a more robust estimate than selecting the single node with the earliest activation time.314
+Statistics and reproducibility315
+All statistical analyses assess the performance of the proposed volumetric ECGI method. For simulations, we evaluate PVCs316
+initiated at multiple sites, with replicates defined as independent initiation sites; performance is quantified by Euclidean and317
+geodesic distances between the simulated and estimated origins of activation, and summarized across replicates using the median318
+and interquartile range on the boxplots contained in Figure 5 (no formal hypothesis testing is performed given the exploratory319
+scope and modest sample size). For clinical evaluation, we analyse four patients representing distinct pathologies; because of the320
+small and heterogeneous cohort, agreement with electrophysiological reference information (clinically adjudicated diagnoses,321
+electroanatomical maps, and fibrosis maps) is reported qualitatively. For the open myocardial infarction dataset, reconstructions322
+are compared with the provided reference annotations to assess infarct-related abnormalities and are summarized descriptively.323
+Results324
+We first illustrate the output of volumetric ECGI reconstruction in a patient undergoing monopolar stimulation of the left325
+ventricular free wall, where the activation sequence is visualized across multiple horizontal slices (Figure 3). To evaluate326
+the proposed algorithm, we perform a quantitative benchmark on sixteen simulated PVCs initiated at distinct ventricular327
+regions (base, free wall and septum), comparing volumetric and classical surface-based ECGI using Euclidean and geodesic328
+localization errors between the simulated earliest activation site and the estimated one (Figures 4, 5). Finally, we evaluate329
+clinical applicability in four representative patient cases, right ventricular outflow tract (RVOT) ectopic, left bundle branch330
+block (LBBB), septal ventricular tachycardia (VT), and Wolff–Parkinson–White syndrome (WPW), as well as in two open331
+post-myocardial infarction cases, assessing consistency with invasive or reference annotations (Figures 6-9). Together, these332
+analyses probe visualization fidelity, localization accuracy, and clinical concordance across simulated and real-world scenarios.333
+334
+To illustrate the output of the volumetric ECGI system, Figure 3 presents an example obtained from a patient undergoing335
+monopolar stimulation in the left ventricular free wall. The activation sequence is visualized across multiple horizontal slices336
+(a-f), providing a comprehensive representation of cardiac excitation.337
+8/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+338
+The left panel of Figure 3 shows the activation pattern evolving over time, revealing the origin of activation in agreement339
+with the monopolar stimulation site. A clear spatio-temporal coherence is observed across the epicardium, endocardium, and340
+myocardium, demonstrating the system’s ability to resolve activation dynamics throughout the entire myocardial volume. In341
+the right panel of Figure 3, each slice highlights a distinct transmural gradient of activation, further confirming consistency342
+with the expected physiological propagation. The reconstructed cardiac sources at different depths reveal a distinct deflec-343
+tion that aligns with the earliest activation sites across the slices, reinforcing the accuracy of the volumetric ECGI reconstruction.344
+345
+Taken together, these findings show that volumetric ECGI enables a more comprehensive analysis of activation, captur-346
+ing global conduction trends across the entire heart. This ability to resolve transmural activation patterns highlights its potential347
+for improving non-invasive arrhythmia localization and guiding targeted therapies.
+Figure 3. V olumetric ECGI activation sequence across multiple horizontal slices of the myocardium. The left panel illustrates
+the global activation sequence, visualized through horizontal slices, originating from a stimulation site on the left ventricular
+free wall. The right panel presents six individual slices (a–f), depicting activation propagation at different myocardial depths.
+Cardiac sources extracted from black, brown, and gray dots correspond to early, intermediate, and late activation times,
+respectively, showing distinct deflections that align with activation timing at varying depths within the myocardium.
+348
+Comparative evaluation349
+Premature ventricular contractions (PVCs) originating from sub-endocardial or mid-myocardial regions present a challenge350
+for epicardial ECGI, as this approach primarily estimates epicardial potentials. To evaluate the accuracy of both surface351
+and volumetric ECGI methodologies, a benchmark reference was developed using a dataset of simulated PVCs with known352
+activation origins. Localization errors were quantified across different ventricular regions using Euclidean and Geodesic353
+distances, which capture differences between estimated and simulated activation origins. These metrics provide clinical354
+relevance by assessing the impact of each ECGI formulation on the accuracy of activation sites detection.355
+356
+A set of 16 simulated PVCs was generated using anatomically detailed bidomain models in openCARP 44, 45, incorporating357
+9/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+realistic ventricular geometries and surrounding structures as described in Sánchez et al. 33. The benchmark dataset included358
+activations in different ventricular regions: six originating from the ventricular base, six from the septal wall , and four from359
+the free wall. The origin of the ventricular beat was defined as the centroid of the subset of nodes with activation times below360
+the 10th percentile. Both surface and volumetric ECGI were evaluated using the same 128 surface potentials as input signals,361
+providing a standardized basis for comparison. Further details on the numerical setup, mesh properties, and conductivity362
+parameters are provided in the Methods section.363
+364
+Figure 4. Comparison of LA Ts from the gold standard, epicardial and volumetric ECGI for ventricular ectopic beats
+localization. Activation maps reconstructed using different methodologies are presented in columns: gold standard simulations
+(left column), epicardial ECGI (middle column), and volumetric ECGI (right column). The rows correspond to three different
+simulations of ectopic beats originating from the ventricular base (top), free wall (middle), and septum (bottom). Red spheres
+mark the true and estimated sites of earliest activation.
+Figure 4 allows for a direct comparison of activation maps reconstructed by epicardial and volumetric ECGI for three365
+distinct ectopic beats located in the ventricular base, free wall, and septum (in rows).366
+In the case of the ectopic beat located at the ventricular base (first row of Figure 4), epicardial ECGI reconstruction exhibited367
+spatial distortion, whereas the volumetric approach successfully avoided this distortion and allowed for a more accurate368
+identification of the activation origin. This result highlights the volumetric method’s ability to handle anatomically realistic369
+geometries, including the ventricular base with its distinct outflow tracts. For the free wall ectopic beat (second row of Figure370
+4), both methods provided a similar activation sequence, leading to the same clinical interpretation. In contrast, for the septal371
+ectopic beat (third row of Figure 4), the epicardial ECGI reconstruction exhibited incomplete activation, missing crucial details372
+10/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+within deeper myocardial layers as the location of the earliest activation site at the septal wall. In comparison, the volumetric373
+approach successfully reconstructed a more physiologically consistent activation pattern throughout the septal wall.374
+375
+The comparison between epicardial and volumetric ECGI revealed substantial differences in localization accuracy, particu-376
+larly in deep myocardial regions (Figure 5). The analysis on the entire simulation set showed that LA Ts estimated with the377
+epicardial ECGI resulted in an average Euclidean distance of 29.82 ±18.87 mm and geodesic distance of 41.28 ±27.52 mm378
+between actual and estimated earliest activation sites, while volumetric ECGI reduced these errors down to 13.53 ±5.85 mm379
+and 16.82±6.80 mm, respectively. This corresponds to a mean global error reduction of 54.6 % for the Euclidean distance and380
+59.3% for the geodesic distance, underscoring a substantial improvement in localization accuracy.381
+Regional analysis of the localization errors revealed that PVCs originating from the septal wall exhibited the highest discrepan-382
+cies, with epicardial ECGI yielding an average Euclidean error of 33.79 ±7.61 mm and geodesic error of 51.62 ±14.25 mm.383
+V olumetric ECGI improved these estimations to 17.20±7.57 mm and 20.65 ±9.03 mm, respectively. For PVCs located in the384
+ventricular base, epicardial ECGI resulted in Euclidean errors of 35.87 ±26.10 mm and geodesic errors of 46.65 ±36.61 mm,385
+while volumetric ECGI reduced these values to 10.62 ±3.20 mm and 14.02 ±4.21 mm. In the free wall region, where differences386
+between the two approaches were smaller, epicardial ECGI yielded Euclidean errors of 14.78 ±11.97 mm and geodesic errors387
+of 17.70±14.16 mm, while volumetric ECGI showed a slightly improved localization with errors of 12.38 ±3.53 mm and388
+15.26±4.15 mm.389
+390
+Figure 5. Comparison of distance errors between simulated and estimated PVC origins using epicardial and volumetric ECGI
+across 16 simulated cases. The boxplots illustrate Euclidean (solid lines) and geodesic (dashed lines) localization errors within
+three ventricular regions: the base (n = 6), free wall (n = 4), and septum (n = 6). Epicardial and volumetric ECGI results are
+depicted in blue and orange, respectively. Box plots show median (center line), interquartile range (box boundaries), and 1.5×
+interquartile range (whiskers).
+The consistent error reduction across all ventricular regions demonstrates the robustness of volumetric ECGI in improving391
+localization. This is particularly evident for PVCs originating from deep myocardial structures such as the septum and392
+anatomically complex geometries like the ventricular base. In these regions, the passive conductor assumption in epicardial393
+ECGI contributes to higher localization errors, particularly due to its limitations in accurately accounting for the effects of394
+concavities and convexities in the cardiac geometry, which can distort the reconstruction process. Notably, volumetric ECGI395
+reduced geodesic distance by 69.9% in the ventricular base and 60.0% in the septal wall, highlighting its potential to improve396
+arrhythmia localization in regions where traditional ECGI is less accurate. These findings highlight the impact of the inverse397
+problem formulation on reconstruction accuracy, suggesting that a more accurate localization could improve the identification398
+of ectopic foci in clinical applications and aid in tailoring patient-specific ablation planning.399
+11/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+Clinical applications400
+Following quantitative evaluation by using computer models, volumetric ECGI was applied in clinical cases to assess its401
+utility in mapping activation patterns in real-world scenarios. Four patients with distinct electrophysiological conditions were402
+analyzed, each representing a different mapping challenge: a case of premature ventricular contractions (PVCs) in the right403
+ventricular outflow tract (RVOT), a case of left bundle branch block (LBBB), a case of septal ventricular tachycardia (VT), and404
+a case of Wolff-Parkinson-White (WPW) syndrome. To further support comparative analysis, we also included two open-source405
+cases with documented myocardial infarction from publicly available datasets.406
+407
+Figure 6. V olumetric ECGI activation maps of a patient with PVCs originating from the right ventricular outflow tract
+(RVOT). (a) Invasive electroanatomical mapping of the endocardial surface, with the earliest activation site highlighted. (b)
+V olumetric ECGI-reconstructed LA Ts map, showing the propagation of electrical activation from the RVOT through the right
+ventricular septal wall and base. A white arrow indicates the site of earliest activation identified by the electroanatomical map,
+while a red sphere marks the corresponding estimated origin in the reconstructed propagation.
+First, we analyzed a patient with symptomatic PVCs to assess the ability of volumetric ECGI to accurately localize the408
+ectopic focus within the complex RVOT region. Figure 6a displays the invasive electroanatomical map obtained via catheter-409
+based mapping, confirming the RVOT origin. The volumetric ECGI activation map (Figure 6b) successfully identified this410
+ectopic origin, tracking the propagation sequence and spatial distribution of the activation. The reconstruction demonstrated the411
+capability to resolve activation patterns with high spatial precision in this anatomically complex region, accurately distinguishing412
+the PVC origin from adjacent structures.413
+Figure 7. V olumetric ECGI activation maps of a patient with left bundle branch block (LBBB). (a) Standard 12-lead ECG
+confirming the LBBB diagnosis. (b) LA Ts map displaying delayed activation across the left ventricular myocardium, consistent
+with LBBB pathology.
+12/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+Next, the volumetric ECGI capability to map conduction abnormalities was evaluated in a patient diagnosed with LBBB.414
+The clinical diagnosis was confirmed via 12-lead ECG (Figure 7a). V olumetric ECGI was applied to map the activation sequence415
+(Figure 7b). The reconstruction revealed delayed activation of the left ventricular myocardium, with both endocardial and416
+myocardial estimates displaying dyssynchronous conduction patterns consistent with previously reported LBBB characteristics.417
+418
+Next, we evaluated volumetric ECGI’s capacity to map reentrant conduction in a patient presenting with ventricular419
+tachycardia (VT). The arrhythmogenic substrate was characterized using the ADAS 3D fibrosis detection algorithm (Figure420
+8a), which identified septo-basal fibrotic substrates of the left ventricle. V olumetric ECGI was then applied to reconstruct the421
+full three-dimensional activation sequence during VT (Figure 8b). The resulting activation map revealed reentrant activity422
+traversing the channel between the identified septo-basal fibrotic substrates. This case highlights the potential of volumetric423
+ECGI to resolve intramural reentrant circuits in complex clinical scenarios.424
+Figure 8. V olumetric ECGI activation maps of a patient with septal ventricular tachycardia (VT). (a) Three-dimensional
+fibrosis map generated by the ADAS 3D algorithm, highlighting a fibrosis scar on the upper part of the septal wall. (b)
+V olumetric ECGI LA T map depicting a stable reentrant activation circuit confined to the septal wall, consistent with the VT
+mechanism.
+425
+Finally, using the multi-chamber capability of our approach, volumetric ECGI was applied to a patient diagnosed with426
+WPW syndrome. Invasive catheter mapping confirmed the presence of an accessory pathway in the postero-septal region427
+(Figure 9a). The volumetric ECGI reconstruction (Figure 9b) successfully identified the propagation of electrical activity across428
+both the atria and ventricles. This allowed for accurate identification of the conduction pathway and its propagation sequence,429
+closely matching the invasive reference and offering a comprehensive assessment by integrating atrial and ventricular activation430
+in a single solution.431
+432
+To support comparative analysis, we employed experimental datasets from two post-myocardial infarction patients provided433
+by the 2007 Computers in Cardiology Challenge 36.434
+13/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+Figure 9. V olumetric ECGI activation maps of a patient with Wolff-Parkinson-White (WPW) syndrome. (a) Invasive
+electroanatomical mapping of the endocardial surface, highlighting the earliest activation site at the location of the accessory
+pathway (dashed red circle). (b) Three different views, left ventricular, posterior, and right ventricular perspectives, illustrating
+activation propagation across the septal wall.
+To evaluate the performance of the method, we employ standard metrics commonly used in myocardial infarction assessment:435
+location, centre, extent, and segment overlap. The infarct location is identified based on the spatial distribution of abnormal436
+regions within the myocardium; the centre refers to the region containing the centroid of the infarcted area; the extent quantifies437
+the proportion of affected myocardial tissue; and the segment overlap measures the agreement between the estimated and438
+reference infarcted segments, based on the standard 17-segment model of the left ventricle 46.439
+To identify the segments labelled as fibrotic tissue, we considered the Total Activation Times (T A Ts) within each region47. Each440
+metric captures a distinct aspect of infarct characterization, enabling a comprehensive comparison with the reference annotations.441
+442
+Case 3 corresponds to a large infarct involving the inferior-septal, inferior, and inferolateral regions (AHA segments 3,443
+4, 5, 9, 10, 11, 12, 15, and 16). The infarct centroid is located between segments 10 and 11, with an overall extent of 52%. Our444
+method reconstructed a fibrotic substrate encompassing segments 4 to 7, 9 to 14, and 16, with the estimated centroid located in445
+segment 11. The estimated infarct extent was 64.3%, and the segment overlap was 0.65.446
+447
+Case 4 represents a dual infarct involving the mid-apical inferior and basal anterior regions (AHA segments 1, 9, 10, 11, 15,448
+and 17). The infarct centroid is located in segment 15, with an overall extent of 14%. Our method identified segments 1, 3, 4,449
+6, and 9 to 14 as fibrotic substrate. The estimated centroid corresponded to segment 9, with an infarct extent of 24.5% and a450
+segment overlap of 0.49.451
+452
+Discussion453
+This study demonstrated the feasibility of volumetric ECGI in reconstructing cardiac activation sequences across different454
+electrophysiological conditions, improving localization accuracy in both simulated and clinical cases. Unlike classical ECGI455
+approaches, our method explicitly allows for an estimation of cardiac sources from Poisson’s equation, using Green’s functions456
+to relate them to body surface potentials, enabling a volumetric reconstruction of myocardial activation. By estimating activation457
+throughout the myocardial volume rather than relying solely on epicardial surface potentials, volumetric ECGI provided a more458
+comprehensive representation of conduction patterns.459
+460
+461
+In simulated scenarios, volumetric ECGI consistently reduced localization errors across different ventricular regions, particularly462
+in septal and base PVCs, where traditional ECGI approaches exhibit higher errors due to their reliance on epicardial potentials463
+estimation. Our findings align with these observations, showing that epicardial ECGI resulted in significantly larger geodesic464
+errors in these locations, while volumetric ECGI improved precision.465
+466
+The advantages of volumetric ECGI were further confirmed in clinical cases. In the PVC patient, the activation map lo-467
+14/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+calized the ectopic focus within the RVOT, a region where precise non-invasive mapping is difficult yet crucial for planning468
+ablation, especially when invasive procedures are scarce 48. In the LBBB case, volumetric ECGI accurately reconstructed469
+the expected dyssynchronous activation pattern, offering detailed transmural insights valuable for CRT patient selection470
+beyond standard ECG49. Similarly, in the VT case, volumetric ECGI precisely mapped the reentrant activity induced by the471
+septo-basal substrate. This substrate was identified by the ADAS 3D fibrosis detection algorithm and localized to the septal472
+wall. These results demonstrate how volumetric ECGI overcomes the classical epicardial-only limitation of conventional ECGI473
+approaches21. In the WPW patient, volumetric ECGI successfully estimated atrial and ventricular activation, overcoming the474
+single-chamber limitation of conventional ECGI (including the difficulty in estimating septal pathways in WPW) and providing475
+comprehensive pathway characterization essential for pre-ablation planning 50. Finally, in the myocardial infarction cases,476
+volumetric ECGI successfully identified the infarcted region with reasonable accuracy in case 3, although a larger spatial477
+displacement was observed in case 4.478
+479
+480
+V olumetric ECGI thus consistently demonstrated improved localization performance across both simulated and clinical481
+settings, particularly in anatomically complex regions such as the septum and ventricular base. This is in line with prior research482
+showing that conventional ECGI struggles to accurately reconstruct activations originating beyond the epicardium, resulting in483
+significant localization errors51, 52.484
+485
+ECGI has shown significant challenges in localizing PVCs originating from the septum and ventricular base. In partic-486
+ular, traditional ECGI based on electric potential estimation is known to provide unreliable reconstructions beyond the487
+epicardium, leading to substantial localization errors in these regions, as observed in PVC simulations 51–53. Consistent with488
+these findings, our study demonstrated that traditional epicardial ECGI exhibited considerable localization inaccuracies in489
+septal and base PVCs, whereas volumetric ECGI significantly improved localization precision. For instance, in septal PVCs,490
+the Euclidean distance error was reduced from 33.79 ±7.61 mm with epicardial ECGI to 17.20 ±7.57 mm with volumetric491
+ECGI, highlighting the potential of volumetric reconstructions to enhance source estimation in complex anatomical regions.492
+493
+Previous studies have shown that ECGI can enhance the localization accuracy of outflow tract ventricular arrhythmias494
+in patients with PVCs compared to standard ECG methods 54. Our results further demonstrate that volumetric ECGI accurately495
+identifies PVC origins within the outflow tracts, even in anatomically complex and realistic geometries. This improved spatial496
+resolution and localization accuracy provides a valuable tool for guiding catheter ablation, potentially reducing intervention497
+times and improving procedural outcomes.498
+499
+Studies on LBBB have demonstrated that ECGI can effectively capture global conduction delays and quantify ventricu-500
+lar electrical uncoupling (VEU), a key predictor of response to cardiac resynchronization therapy (CRT) 49. Our results confirm501
+that volumetric ECGI accurately reconstructed the dyssynchronous activation patterns characteristic of LBBB, as diagnosed502
+by the 12-lead ECG. The integration of volumetric ECGI could further refine patient selection for CRT, as prior research 49503
+suggests that improved spatial resolution in ECGI is associated with better CRT outcomes.504
+505
+506
+Previous ECGI studies in VT have demonstrated its ability to non-invasively localize arrhythmia mechanisms, overcoming507
+the interpretive limitations of standard ECG mapping in both hemodynamically stable and unstable VT 55. In this work,508
+we present a clinical case in which volumetric ECGI achieved a single-beat reconstruction of a septal reentrant circuit, in509
+concordance with the fibrosis substrate identified by the ADAS 3D algorithm. Our observation is consistent with a growing510
+clinical literature that reports intramural substrate/driver estimation from body-surface data using ECGI formulations beyond511
+epicardial potentials56–58. These studies illustrate feasibility but remain limited by small cohorts and predominantly qualitative512
+or indirect validation (e.g., concordance with scar imaging or pace-map surrogates), so they do not yet establish robust513
+intramural localization accuracy. Such volumetric mapping of intramural VT substrates, previously inaccessible to epicardial514
+only ECGI, holds significant promise for guiding non-invasive ablation therapies, including radioablation 59, 60.515
+516
+517
+Previous studies have demonstrated that ECGI can noninvasively localize accessory pathways in WPW syndrome 50.518
+However, traditional methods primarily focus on ventricular activation, often overlooking the role of atrial activity in pathway519
+localization. Our study expands on these findings by incorporating volumetric ECGI reconstructions of both atria and ventricles,520
+allowing for an independent assessment of the P and QRS waves. This multi-chamber approach provides a more comprehensive521
+characterization of WPW dynamics, as the accessory pathway influences both atrial and ventricular depolarization patterns.522
+15/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+By incorporating both atrial and ventricular reconstructions, our methodology improves preprocedural planning for catheter523
+ablation, potentially improving procedural efficiency and patient outcomes 50.524
+525
+Previous studies on myocardial infarction detection using ECGI have demonstrated the potential of this technology to identify526
+fibrotic tissue based on estimated electrical activity 61–63. In this work, we analysed two clinical cases originally included in the527
+2007 PhysioNet Challenge. In case 3, we successfully identified the correct centre of the fibrotic region, although the estimated528
+extent was slightly larger and the location mildly displaced. Wang et al. reported comparable accuracy, correctly identifying the529
+centroid segment with a segment overlap of 66.7%62, 63, while other studies achieved improved overlap values up to 90%61. In530
+case 4, the fibrotic region was overestimated and displaced, resulting in a less accurate reconstruction. Previous studies also531
+struggled to accurately recover the fibrotic region in this case, reporting centroid displacement and a segment overlap of only532
+33.3%62. In contrast, other methods achieved better agreement, with both the centroid and segment overlap reaching 75% 63.533
+These comparisons indicate that, although our methodology was designed generically and not specifically optimized for infarct534
+detection, it achieved reasonable accuracy. Nonetheless, the use of more targeted regularization strategies could significantly535
+improve the delineation of infarcted regions.536
+537
+These results establish this technique of V olumetric Source Imaging as a method capable of improving localization ac-538
+curacy, particularly in regions that are problematic for epicardial-based methods. This enhanced diagnostic capability, especially539
+when coupled with imageless approaches, could improve pre-procedural planning and clinical decision-making, potentially540
+increasing access to effective arrhythmia management in diverse settings, including resource-constrained environments.541
+542
+543
+To contextualize the results obtained with the proposed methodology, it is important to compare it with prior research on ECGI.544
+Several studies have highlighted how ECGI performance is influenced by the underlying source model, particularly in cases545
+involving deep myocardial structures51, 52, 64–66. Hence, it is necessary to compare our approach alongside other methodologies546
+specifically developed to overcome the classical epicardial limitations of ECGI.547
+548
+Traditional ECGI models have focused on epicardial potential estimation, limiting their ability to accurately localize549
+intramural or endocardial sources. To overcome these limitations, various techniques have been developed, ranging from550
+dipole-based reconstructions25, 65 to volumetric estimation approaches 67–69. Our approach, a technique of V olumetric Source551
+Imaging, differs from traditional ECGI methods by employing cardiac source estimation based on Green’s functions, which552
+establishes a computationally efficient and physiologically meaningful relationship between electrode potentials and cardiac553
+sources.554
+555
+To address the limitations of traditional ECGI, various methods have been developed to extend the estimation of cardiac activity556
+beyond the epicardium. One of the most widely adopted approaches is the estimation of endocardial and epicardial action557
+potentials using the Equivalent Double Layer (EDL) model 70. This model consists of a dipole layer distributed across the558
+myocardial surface, where the action potentials are defined, and it has been shown to accurately simulate electrograms and559
+body surface potentials, as demonstrated in platforms like ECGSIM 71. Based on this model, several studies have investigated560
+non-linear estimation techniques to reconstruct action potentials from body surface potentials 72. Linear estimation approaches561
+have also been proposed. In particular, Schuler et al. 73 compared traditional epicardial-based ECGI with transmembrane voltage562
+estimation on an endo-epicardial surface and found that the latter improved septal activation accuracy in PVC localization.563
+Similarly, Dogrusoz65 studied the dipole-based source model in comparison with traditional ECGI, further highlighting how the564
+choice of cardiac source model influences localization precision.565
+566
+Several studies over the past two decades have explored volumetric ECGI to estimate cardiac activation throughout the567
+myocardium. Early works by He et al. 67, 74 employed neural networks to localize premature ventricular contraction (PVC)568
+origins, and later introduced the estimation of equivalent current density as an alternative source model 75, 76. Unlike our569
+approach, these methods reconstruct a three-dimensional vector field, from which local activation times (LA Ts) are derived as570
+the instants of maximum amplitude 75, 76. In contrast, our method estimates a scalar surrogate of the transmembrane current,571
+providing a direct proxy for LA Ts without requiring the reconstruction of full vector fields.572
+573
+A separate class of methods focuses on estimating transmembrane action potentials within the myocardium. Wang et574
+al. investigated this problem using various types of sophisticated regularization methods, including stochastic state-space575
+formulations with unscented Kalman filtering 61, total variation regularization 63, and Bayesian inference to jointly estimate576
+the solution and errors in the prior model 77, among others. Nielsen 68 also proposed a one-shot inverse method incorporating577
+16/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+physiological priors to estimate action potentials. While these methods provide highly detailed reconstructions of the cardiac578
+state, they often require advanced computational frameworks. Our approach, in contrast, aligns with the goal of providing579
+an accessible volumetric solution, prioritizing a balance between clinical utility and computational efficiency by estimating a580
+direct surrogate for activation times.581
+More recently, Diallo et al. 69 developed a linear inverse source model using a variational formulation and the finite element582
+method to derive the forward operator. In their approach, the estimated cardiac sources are post-processed via an additional583
+forward simulation to compute the electric potentials, from which LA Ts are derived. This two-step process introduces both584
+computational overhead and potential error accumulation. In contrast, our method derives the forward operator using Green’s585
+functions under Neumann boundary conditions, and computes LA Ts directly from the reconstructed source term, eliminating586
+the need for a second forward simulation. This simplification reduces both complexity and computational cost.587
+588
+Overall, our formulation offers a complementary approach to existing ECGI methods that seek to overcome epicardial589
+limitations, providing an accessible, fast, and robust framework that retains physiological relevance while enhancing com-590
+putational feasibility. This balance makes it particularly well-suited for integration into clinical pipelines, where robustness,591
+interpretability, and speed are essential.592
+593
+594
+This study presents a practical approach to volumetric ECGI, offering accurate activation mapping through a computationally595
+efficient and clinically accessible framework. While the results obtained in both simulated and clinical settings underscore596
+its potential, several important limitations remain. Addressing these will be critical for improving the physiological fidelity,597
+robustness, and generalizability of the method across diverse clinical contexts.598
+599
+V olumetric inverse problems inherently lack uniqueness, as multiple internal source configurations can produce indis-600
+tinguishable body surface potentials, making the inverse problem severely ill-posed. To stabilize the inversion, we employ601
+zero-order Tikhonov regularization31, which suppresses high-frequency components while preserving the spatial structure of the602
+cardiac sources. Despite its simplicity, this method proves sufficient for the intended clinical utility of our approach. Since the603
+objective of this work is to obtain volumetric LA T maps in a simple and computationally efficient manner, the limited resolution604
+of the estimated wavefronts does not significantly affect the final outcome. However, more accurate reconstructions of cardiac605
+sources would enable more physiologically meaningful estimations and support the computation of other electrophysiological606
+biomarkers of clinical interest. Therefore, future extensions could incorporate anatomical priors, temporal regularization 73, or607
+sparsity constraints78 to improve physiological accuracy and robustness.608
+609
+610
+While volumetric ECGI has demonstrated strong performance in both simulated and clinical cases, broader validation is611
+needed across diverse patient populations with varying cardiac geometries and arrhythmogenic substrates. Prior research 79612
+has highlighted the impact of anatomical variability on ECG signal interpretation, emphasizing the need for further studies in613
+heterogeneous cohorts.614
+615
+Despite its advantages, volumetric ECGI remains sensitive to geometric and conductivity assumptions. Keller et al. 80616
+noted that ECGI reconstructions rely heavily on accurate conductivity modelling, which directly affects source localization617
+precision. In this work, the conductivity was assumed to be homogeneous throughout the entire domain to adapt for a clinical618
+scenario in which the true conductivity values are unknown. We acknowledge that this simplification introduces systematic619
+errors that can be observed in the reconstructions, for example, in Figure 3, the estimated cardiac source on the septal wall620
+exhibits a smaller amplitude compared to the one estimated on the free wall. Although this represents a clear limitation, it621
+does not significantly affect the objective of the present study. Since the shape of the estimated signals remains consistent, the622
+resulting LA Ts are only minimally impacted. Future work should focus on incorporating spatially varying conductivities to623
+enhance volumetric ECGI accuracy and reduce these dependencies.624
+625
+Additionally, our findings suggest that signal-to-noise ratio (SNR) impacts reconstruction accuracy, warranting further investi-626
+gation. The influence of electrode count on PVC localization should also be explored, as prior work 25 has reported increased627
+localization errors with reduced electrode density.628
+629
+630
+The results presented in this study highlight the potential of volumetric ECGI as a valuable tool for clinical decision-making631
+in electrophysiology. Specifically, our findings suggest that volumetric ECGI could enhance preprocedural planning by632
+17/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+improving localization accuracy in anatomically complex regions, such as the septum and ventricular base, where conventional633
+ECGI often struggles. By providing a more comprehensive representation of cardiac activation, volumetric ECGI could assist634
+electrophysiologists in identifying arrhythmogenic substrates more precisely, reducing reliance on invasive mapping and635
+improving treatment outcomes.636
+637
+Prospective studies have demonstrated that ECGI-based mapping significantly improves arrhythmia localization, leading638
+to faster and more effective ablation procedures. In a randomized trial, Erkapic et al. 81 showed that ECGI-guided mapping639
+increased localization accuracy to 95.2%, compared to 38.1% with 12-lead ECG algorithms, and reduced procedural time by640
+30%. Given these findings, integrating volumetric ECGI into clinical workflows could further optimize ablation strategies,641
+particularly for arrhythmias originating in deep myocardial structures, where traditional approaches are less reliable. Building642
+on this, volumetric ECGI can be integrated into noninvasive ablation pipelines: Parreira reported a case of a septal VT unsuitable643
+for catheter ablation where the treatment target was defined by combining ECGI activation maps with CT-derived scar geometry,644
+enabling successful stereotactic radioablation of the septal circuit 60. Beyond ablation, volumetric ECGI may also refine patient645
+selection for CRT and improve therapy outcomes. Our study supports the potential of volumetric ECGI for CRT optimization646
+by demonstrating that volumetric ECGI can reconstruct global and regional activation delays, offering a more comprehensive647
+assessment of electrical dyssynchrony. Given these findings, integrating volumetric ECGI into clinical workflows could result648
+in more efficient and targeted ablations, particularly in cases where conventional ECGI has shown limitations.649
+650
+651
+Finally, further clinical validation should focus on pathology-specific prospective trials and explicitly quantify performance652
+against invasive ground truth. We acknowledge that intramural localization of activation origins and re-entry circuits remains an653
+open challenge; accordingly, we avoid claims of definitive intramural localization in the absence of appropriate quantitative654
+error metrics and invasive reference standards. In PVC or VT ablation candidates, volumetric ECGI should be systematically655
+compared with standard ECGI and electroanatomical mapping to report spatial localization errors and diagnostic performance.656
+In CRT candidates, evaluation should emphasize whether volumetric ECGI provides incremental predictive value for response657
+by correlating non-invasive activation delays with invasive measures and clinical outcomes. Because our current clinical658
+cases rely primarily on qualitative visual comparisons, we will conduct rigorous quantitative studies in larger patient cohorts659
+to support the future positioning of volumetric ECGI as a routine tool for non-invasive arrhythmia mapping and therapy guidance.660
+661
+Conclusions662
+A volumetric ECGI methodology has been presented for three-dimensional non-invasive cardiac mapping. By explicitly663
+estimating cardiac sources from Poisson’s equation and relating them to body surface potentials through Green’s functions,664
+our approach enables a volumetric reconstruction of myocardial activation. This addresses the limitations of traditional ECGI,665
+which is restricted to epicardial reconstructions, improving localization accuracy, particularly in deep or complex anatomical666
+regions.667
+668
+V alidation across simulated and clinical cases underscores the agreement between volumetric ECGI activation maps and669
+invasive electroanatomical mapping. These findings highlight the potential clinical applications of volumetric ECGI in prepro-670
+cedural planning, ablation guidance, and CRT patient selection. While further validation in larger patient cohorts is required,671
+volumetric ECGI represents a promising advancement in non-invasive cardiac electrophysiology, offering improved diagnostic672
+precision and treatment planning.673
+Data availability674
+We adhere to the Communications Medicine data availability policy. The datasets generated and/or analysed during the current675
+study are available from the corresponding author upon reasonable request. The source data underlying the comparison of676
+activation maps between simulated and reconstructed PVCs in Figure 4 are provided in Supplementary Data 1. The source677
+data underlying the comparison of distance errors between simulated and reconstructed PVCs in Figure 5 are provided in678
+Supplementary Data 2. The source data underlying the volumetric reconstruction of the clinical cases in Figures 6–9 are679
+provided in Supplementary Data 3.680
+Code Availability681
+The volumetric source imaging reconstruction algorithm is restricted due to copyright and integrated into the ACORYS682
+Mapping System, a proprietary software product commercially available from Corify Care S.L. In addition, to support academic683
+18/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+reproducibility, the custom code used for the data analysis and generation of all figures and tables in this manuscript is available684
+from the corresponding author upon reasonable request for non-commercial research purposes.685
+References686
+1. Hindricks, G. et al. 2020 esc guidelines for the diagnosis and management of atrial fibrillation developed in collaboration687
+with the european association for cardio-thoracic surgery (eacts) the task force for the diagnosis and management of atrial688
+fibrillation of the european society of cardiology (esc) developed with the special contribution of the european heart rhythm689
+association (ehra) of the esc. Eur. heart journal 42, 373–498 (2021).690
+2. Heart failure policy and practice in europe (2020).691
+3. Kirchhof, P .et al. 2016 esc guidelines for the management of atrial fibrillation developed in collaboration with eacts. Eur692
+Hear. J 37, 2893–2962 (2016).693
+4. Sanchez-Periz, I., Barrachina-Martinez, I., Diaz-Carnicero, J., Climent, A. M. & Vivas-Consuelo, D. Cost-effectiveness694
+mathematical model to evaluate the impact of improved cardiac ablation strategies for atrial fibrillation treatment. Mathe-695
+matics 11, 915 (2023).696
+5. Calkins, H. et al. Treatment of atrial fibrillation with antiarrhythmic drugs or radiofrequency ablation: two systematic697
+literature reviews and meta-analyses. Circ. Arrhythmia Electrophysiol. 2, 349–361 (2009).698
+6. Oral, H. et al. Circumferential pulmonary-vein ablation for chronic atrial fibrillation. New Engl. J. Medicine 354, 934–941699
+(2006).700
+7. Hernandez-Romero, I. et al. Electrocardiographic imaging in the atria. Med. & biological engineering & computing 61,701
+879–896 (2023).702
+8. Cluitmans, M. et al. V alidation and opportunities of electrocardiographic imaging: from technical achievements to clinical703
+applications. Front. physiology 9, 1305 (2018).704
+9. Knecht, S. et al. Multicentre evaluation of non-invasive biatrial mapping for persistent atrial fibrillation ablation: the705
+afacart study. EP Eur. 19, 1302–1309 (2017).706
+10. Shah, A. J. et al. V alidation of novel 3-dimensional electrocardiographic mapping of atrial tachycardias by invasive707
+mapping and ablation: a multicenter study. J. Am. Coll. Cardiol. 62, 889–897 (2013).708
+11. Wang, Y .et al. Noninvasive electroanatomic mapping of human ventricular arrhythmias with electrocardiographic imaging.709
+Sci. translational medicine 3, 98ra84–98ra84 (2011).710
+12. Y u, L., Jin, Q., Zhou, Z., Wu, L. & He, B. Three-dimensional noninvasive imaging of ventricular arrhythmias in patients711
+with premature ventricular contractions. IEEE Transactions on Biomed. Eng. 65, 1495–1503 (2017).712
+13. Pereira, H., Niederer, S. & Rinaldi, C. A. Electrocardiographic imaging for cardiac arrhythmias and resynchronization713
+therapy (2020).714
+14. Tzeis, S. et al. 2024 european heart rhythm association/heart rhythm society/asia pacific heart rhythm society/latin american715
+heart rhythm society expert consensus statement on catheter and surgical ablation of atrial fibrillation. Europace 26,716
+euae043 (2024).717
+15. Glikson, M. et al. European society of cardiology (esc) clinical consensus statement on indications for conduction system718
+pacing, with special contribution of the european heart rhythm association of the esc and endorsed by the asia pacific719
+heart rhythm society, the canadian heart rhythm society, the heart rhythm society, and the latin american heart rhythm720
+society. EP Eur. 27, euaf050, DOI: 10.1093/europace/euaf050 (2025). https://academic.oup.com/europace/article-pdf/27/721
+4/euaf050/62810542/euaf050.pdf.722
+16. Molero, R., González-Ascaso, A., Climent, A. M. & Guillem, M. S. Robustness of imageless electrocardiographic imaging723
+against uncertainty in atrial morphology and location. J. Electrocardiol. 77, 58–61 (2023).724
+17. Reventos-Presmanes, J. et al. Real-time cardiac mapping with a noninvasive imageless electrocardiographic imaging725
+system. JoVE e67958 (2025).726
+18. Cheniti, G. et al. Noninvasive mapping and electrocardiographic imaging in atrial and ventricular arrhythmias (cardioin-727
+sight). Cardiac electrophysiology clinics 11, 459–471 (2019).728
+19. Reventos-Presmanes, J. et al. V alidation of a novel imageless non-invasive electrocardiographic imaging for the characteri-729
+zation of atrial tachycardias. In 2022 Computing in Cardiology (CinC), vol. 498, 1–4 (IEEE, 2022).730
+19/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+20. Campos, F. O. et al. In-silico pace mapping identifies pacing sites more accurately than inverse body surface potential731
+mapping. Hear. Rhythm. (2024).732
+21. Sapp, J. L., Zhou, S. & Wang, L. Mapping ventricular tachycardia with electrocardiographic imaging (2020).733
+22. Graham, A. J. & Schilling, R. J. The use of electrocardiographic imaging in localising the origin of arrhythmias during734
+catheter ablation of ventricular tachycardia. Arrhythmia & Electrophysiol. Rev. 10, 211 (2021).735
+23. Messnarz, B., Tilg, B., Modre, R., Fischer, G. & Hanser, F. A new spatiotemporal regularization approach for reconstruction736
+of cardiac transmembrane potential patterns. IEEE transactions on Biomed. Eng. 51, 273–281 (2004).737
+24. Kalinin, A., Potyagaylo, D. & Kalinin, V . Solving the inverse problem of electrocardiography on the endocardium using a738
+single layer source. Front. physiology 10, 58 (2019).739
+25. Ondrusova, B., Tino, P . & Svehlikova, J. A two-step inverse solution for a single dipole cardiac source. Front. Physiol. 14,740
+1264690 (2023).741
+26. Wang, D., Kirby, R. M., MacLeod, R. S. & Johnson, C. R. Inverse electrocardiographic source localization of ischemia: an742
+optimization framework and finite element solution. J. computational physics 250, 403–424 (2013).743
+27. Zacur, E. et al. Mri-based heart and torso personalization for computer modeling and simulation of cardiac electrophysiology.744
+In Imaging for Patient-Customized Simulations and Systems for Point-of-Care Ultrasound: International Workshops,745
+BIVPCS 2017 and POCUS 2017, Held in Conjunction with MICCAI 2017, Québec City, QC, Canada, September 14, 2017,746
+Proceedings, 61–70 (Springer, 2017).747
+28. Malmivuo, J. & Plonsey, R. Bioelectromagnetism: principles and applications of bioelectric and biomagnetic fields748
+(Oxford University Press, USA, 1995).749
+29. Barr, R. C., Ramsey, M. & Spach, M. S. Relating epicardial to body surface potential distributions by means of transfer750
+coefficients based on geometry measurements. IEEE Transactions on biomedical engineering 1–11 (1977).751
+30. Franklin, J. Green’s functions for neumann boundary conditions. arXiv preprint arXiv:1201.6059 (2012).752
+31. Hansen, P . C. Discrete inverse problems: insight and algorithms (SIAM, 2010).753
+32. Qian, S. et al. Additional coils mitigate elevated defibrillation threshold in right-sided implantable cardioverter defibrillator754
+generator placement: a simulation study. Europace 25, euad146 (2023).755
+33. Sánchez, J. et al. Enhancing premature ventricular contraction localization through electrocardiographic imaging and756
+cardiac digital twins. Comput. Biol. Medicine 190, 109994 (2025).757
+34. Bayer, J. D., Blake, R. C., Plank, G. & Trayanova, N. A. A novel rule-based algorithm for assigning myocardial fiber758
+orientation to computational heart models. Annals biomedical engineering 40, 2243–2254 (2012).759
+35. Plank, G. et al. The opencarp simulation environment. complexity 13, 82.760
+36. Goldberger, A. L. et al. Physiobank, physiotoolkit, and physionet: components of a new research resource for complex761
+physiologic signals. circulation 101, e215–e220 (2000).762
+37. Horáˇcek, B. M., Wang, L., Dawoud, F., Xu, J. & Sapp, J. L. Noninvasive electrocardiographic imaging of chronic763
+myocardial infarct scar. J. electrocardiology 48, 952–958 (2015).764
+38. Pullan, A. J. et al. The inverse problem of electrocardiography. Compr. electrocardiology 1, 299–344 (2010).765
+39. Hansen, P . C. & O’Leary, D. P . The use of the l-curve in the regularization of discrete ill-posed problems. SIAM journal on766
+scientific computing 14, 1487–1503 (1993).767
+40. Molero, R. et al. Improving electrocardiographic imaging solutions: a comprehensive study on regularization parameter768
+selection in l-curve optimization in the atria. Comput. Biol. Medicine 182, 109141 (2024).769
+41. Sundnes, J. et al. Computing the electrical activity in the heart, vol. 1 (Springer Science & Business Media, 2007).770
+42. Duffy, D. G. Green’s functions with applications (Chapman and Hall/CRC, 2015).771
+43. Invers-Rubio, E. et al. Regional conduction velocities determined by noninvasive mapping are associated with arrhythmia-772
+free survival after atrial fibrillation ablation. Hear. Rhythm. (2024).773
+44. Plank*, G. et al. The openCARP simulation environment for cardiac electrophysiology. Comput. Methods Programs774
+Biomed. 208, 106223, DOI: 10.1016/j.cmpb.2021.106223 (2021).775
+45. openCARP consortium et al. openCARP, DOI: 10.35097/70234yr69tr09krh (2024).776
+20/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+46. on Myocardial Segmentation, A. H. A. W. G. et al. Standardized myocardial segmentation and nomenclature for777
+tomographic imaging of the heart: a statement for healthcare professionals from the cardiac imaging committee of the778
+council on clinical cardiology of the american heart association. Circulation 105, 539–542 (2002).779
+47. Reventos-Presmanes, J. et al. Non-invasive assessment of the ventricular arrhythmogenic substrate using electrocardio-780
+graphic imaging during sinus rhythm: the niavas study. Hear. Rhythm. (2025).781
+48. Parreira, L. et al. Assessment of wave front activation duration and speed across the right ventricular outflow tract using782
+electrocardiographic imaging as predictors of the origin of the premature ventricular contractions: A validation study. J.783
+Electrocardiol. 73, 68–75 (2022).784
+49. Ploux, S. et al. Noninvasive electrocardiographic mapping to improve patient selection for cardiac resynchronization785
+therapy: beyond qrs duration and left bundle branch block morphology. J. Am. Coll. Cardiol. 61, 2435–2443 (2013).786
+50. Ghosh, S., Rhee, E. K., Avari, J. N., Woodard, P . K. & Rudy, Y . Cardiac memory in patients with wolff-parkinson-white787
+syndrome: noninvasive imaging of activation and repolarization before and after catheter ablation. Circulation 118,788
+907–915 (2008).789
+51. Schuler, S. et al. Reducing line-of-block artifacts in cardiac activation maps estimated using ecg imaging: A comparison of790
+source models and estimation methods. IEEE Transactions on Biomed. Eng. 69, 2041–2052 (2021).791
+52. van der Waal, J., Meijborg, V ., Coronel, R., Dubois, R. & Oostendorp, T. Basis and applicability of noninvasive inverse792
+electrocardiography: a comparison between cardiac source models. Front. physiology 14, 1295103 (2023).793
+53. Duchateau, J. et al. Performance and limitations of noninvasive cardiac activation mapping. Hear. rhythm 16, 435–442794
+(2019).795
+54. Zhou, X., Fang, L., Wang, Z., Liu, H. & Mao, W. Comparative analysis of electrocardiographic imaging and ecg in796
+predicting the origin of outflow tract ventricular arrhythmias. J. Int. Med. Res. 48, 0300060520913132 (2020).797
+55. Graham, A. J. et al. Evaluation of ecg imaging to map hemodynamically stable and unstable ventricular arrhythmias. Circ.798
+Arrhythmia Electrophysiol. 13, e007377 (2020).799
+56. Tsyganov, A. et al. Mapping of ventricular arrhythmias using a novel noninvasive epicardial and endocardial electrophysi-800
+ology system. J. electrocardiology 51, 92–98 (2018).801
+57. Wang, L., Gharbia, O. A., Nazarian, S., Horá ˇcek, B. M. & Sapp, J. L. Non-invasive epicardial and endocardial electrocar-802
+diographic imaging for scar-related ventricular tachycardia. Ep Eur. 20, f263–f272 (2018).803
+58. Schulze, W. H. et al. Ecg imaging of ventricular tachycardia: evaluation against simultaneous non-contact mapping and804
+cmr-derived grey zone. Med. & biological engineering & computing 55, 979–990 (2017).805
+59. Cuculich, P . S.et al. Noninvasive cardiac radiation for ablation of ventricular tachycardia. New Engl. J. Medicine 377,806
+2325–2336 (2017).807
+60. Parreira, L. et al. Defining the target for stereotactic radioablation of ventricular tachycardia: The combination of cardiac808
+imaging and electrocardiographic information matters. Hear. Case Reports 11, 74–78 (2025).809
+61. Wang, L., Zhang, H., Wong, K. C., Liu, H. & Shi, P . Physiological-model-constrained noninvasive reconstruction of810
+volumetric myocardial transmembrane potentials. IEEE Transactions on Biomed. Eng. 57, 296–315 (2009).811
+62. Wang, L., Wong, K. C., Zhang, H., Liu, H. & Shi, P . Noninvasive computational imaging of cardiac electrophysiology for812
+3-d infarct. IEEE Transactions on biomedical engineering 58, 1033–1043 (2010).813
+63. Xu, J., Dehaghani, A. R., Gao, F. & Wang, L. Noninvasive transmural electrophysiological imaging based on minimization814
+of total-variation functional. IEEE transactions on medical imaging 33, 1860–1874 (2014).815
+64. van Oosterom, A. A comparison of electrocardiographic imaging based on two source types. Europace 16, iv120–iv128816
+(2014).817
+65. Dogrusoz, Y . S.et al. Comparison of dipole-based and potential-based ecgi methods for premature ventricular contraction818
+beat localization with clinical data. Front. Physiol. 14, 1197778 (2023).819
+66. Messnarz, B. et al. A comparison of noninvasive reconstruction of epicardial versus transmembrane potentials in820
+consideration of the null space. IEEE Transactions on Biomed. Eng. 51, 1609–1618 (2004).821
+67. He, B., Li, G. & Zhang, X. Noninvasive three-dimensional activation time imaging of ventricular excitation by means of a822
+heart-excitation model. Phys. Medicine & Biol. 47, 4063 (2002).823
+68. Nielsen, B. F., Cai, X. & Lysaker, M. On the possibility for computing the transmembrane potential in the heart with a one824
+shot method: An inverse problem. Math. biosciences 210, 523–553 (2007).825
+21/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+69. Diallo, M. M., Coudière, Y . & Dubois, R. A volume source method for solving ecgi inverse problem. In International826
+Conference on Functional Imaging and Modeling of the Heart, 551–560 (Springer, 2021).827
+70. Geselowitz, D. B. Description of cardiac sources in anisotropic cardiac muscle: application of bidomain model. J.828
+electrocardiology 25, 65–67 (1992).829
+71. V an Oosterom, A. & Oostendorp, T. Ecgsim: an interactive tool for studying the genesis of qrst waveforms. Heart 90,830
+165–168 (2004).831
+72. Huiskamp, G. & V an Oosterom, A. The depolarization sequence of the human heart surface computed from measured832
+body surface potentials. IEEE Transactions on biomedical engineering 35, 1047–1058 (2002).833
+73. Schuler, S., Potyagaylo, D. & Dössel, O. Delay-based regularization for ecg imaging of transmembrane voltages. In 2019834
+Computing in Cardiology (CinC), Page–1 (IEEE, 2019).835
+74. He, B., Li, G. & Zhang, X. Noninvasive imaging of cardiac transmembrane potentials within three-dimensional myocardium836
+by means of a realistic geometry anisotropic heart model. IEEE Transactions on Biomed. Eng. 50, 1190–1202 (2003).837
+75. Liu, Z., Liu, C. & He, B. Noninvasive reconstruction of three-dimensional ventricular activation sequence from the inverse838
+solution of distributed equivalent current density. IEEE transactions on medical imaging 25, 1307–1318 (2006).839
+76. Y u, L., Zhou, Z. & He, B. Temporal sparse promoting three dimensional imaging of cardiac activation. IEEE transactions840
+on medical imaging 34, 2309–2319 (2015).841
+77. Ghimire, S., Sapp, J. L., Horá ˇcek, B. M. & Wang, L. Noninvasive reconstruction of transmural transmembrane potential842
+with simultaneous estimation of prior model error. IEEE transactions on medical imaging 38, 2582–2595 (2019).843
+78. Rahimi, A., Xu, J. & Wang, L. Lp-norm regularization in volumetric imaging of cardiac current sources. Comput.844
+mathematical methods medicine 2013, 276478 (2013).845
+79. Mincholé, A., Zacur, E., Ariga, R., Grau, V . & Rodriguez, B. Mri-based computational torso/biventricular multiscale846
+models to investigate the impact of anatomical variability on the ecg qrs complex. Front. physiology 10, 1103 (2019).847
+80. Keller, D. U., Weber, F. M., Seemann, G. & Dössel, O. Ranking the influence of tissue conductivities on forward-calculated848
+ecgs. IEEE Transactions on Biomed. Eng. 57, 1568–1576 (2010).849
+81. Erkapic, D. et al. Clinical impact of a novel three-dimensional electrocardiographic imaging for non-invasive mapping of850
+ventricular arrhythmias—a prospective randomized trial. EP Eur. 17, 591–597 (2015).851
+Acknowledgements852
+This work was supported by grants CPP2021-008562, CPP2023-01050, PID2023-149812OB-I00, PID2023-149812OB-853
+I00, AGAUR (2022 DI 022 and GRC-2021 SGR 00113), UAB PPC2023_575610, CNS2022-135512, RYC2018-024346-I,854
+CNS2022-135512, Torres Quevedo PTQ2023-013018 funded by MCIN /AEI/10.13039/501100011033 and by “European855
+Union NextGenerationEU/PRTR”; and funded by Generalitat V alenciana CIAICO/2022/020 and by “ESF Investing in your856
+future”.857
+Author contributions858
+J.V: conceptualization, data curation, software development, writing, manuscript review and editing. J.C: conceptualization,859
+manuscript review and editing. E.Z: software development, clinical data curation, manuscript revision. I.L: numerical860
+simulations generation, manuscript revision. M.M: clinical data collection, manuscript revision. J.S: numerical simulations861
+generation, manuscript revision. J.R: clinical protocols, clinical data collection, manuscript revision. I.R: clinical protocols,862
+clinical data collection, manuscript revision. L.M: clinical protocols, clinical data collection, manuscript revision. F.A: clinical863
+protocols, clinical data collection, manuscript revision. A.M.C: conceptualization, manuscript review and editing. M.S.G:864
+manuscript revision. I.H: conceptualization, software development, manuscript review and editing. All authors read and865
+approved the final manuscript.866
+Competing interests867
+Jorge Vicente-Puig is pursuing an industrial PhD co-supervised by Universitat Autònoma de Barcelona and Corify Care.868
+Ernesto Zacur and Jana Reventós are employees of Corify Care. Andreu M. Climent, Maria S. Guillem, and Felipe Atienza869
+report board membership and ownership of equity or stocks in Corify Care. Ismael Hernández-Romero reports employment870
+and ownership of equity or stocks in Corify Care. Felipe Atientza reports honoraria as an Advisory Board of Medtronic. Lluis871
+Mont reports honoraria as a consultant, lecturer, and Advisory Board from Boston-Scientific, Abbott, Johnson&Johnson, and872
+22/23
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+Medtronic, and is a shareholder of Galgo Medical SL. Ivo Roca-Luque has received honoraria as a lecturer and consultant from873
+Abbott and Biosense-Webster. All other authors declare no known competing financial interests or personal relationships that874
+could have appeared to influence the work reported in this paper.875
+23/23
